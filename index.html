@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EA">
+<meta name="description" content="Sadlier Vocabulary Workshop Level Orange Unit 1~18, 216단어를 듣고 뜻을 맞히는 발음 게임">
+<title>민서의 영어 단어 스튜디오</title>
+<style>
+:root{
+  --cream:#FFF6EA; --paper:#FFFDF9; --paper2:#FFF1DF; --ink:#2B1A10; --ink-soft:#8A7361;
+  --orange:#F26A21; --orange-deep:#C94E0C; --orange-soft:#FFE3CC;
+  --teal:#0E9F6E; --teal-soft:#D9F6E9;
+  --rose:#D6336C; --rose-soft:#FFE1EB;
+  --violet:#6D4AC7; --violet-soft:#ECE6FD;
+  --line:#EAD7C2; --shadow:0 10px 24px -14px rgba(74,38,12,.45);
+  --r-lg:24px; --r-md:18px; --r-sm:12px;
+  --font-body:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-head:"Jua","Pretendard",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --cream:#191210; --paper:#241A15; --paper2:#2E211A; --ink:#F9EFE4; --ink-soft:#B2A091;
+    --orange:#FF8A45; --orange-deep:#F26A21; --orange-soft:#4A2A17;
+    --teal:#37D39B; --teal-soft:#123A2C;
+    --rose:#FF6FA0; --rose-soft:#451527;
+    --violet:#A48BFF; --violet-soft:#2A2148;
+    --line:#433026; --shadow:0 10px 26px -14px rgba(0,0,0,.75);
+  }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{background:var(--cream)}
+body{
+  margin:0; color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.5;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(242,106,33,.16), transparent 60%),
+    var(--cream);
+  min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom);
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit; color:inherit; border:0; background:none; cursor:pointer}
+h1,h2,h3{margin:0; font-family:var(--font-head); font-weight:400; letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:780px; margin:0 auto; padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
+@media (min-width:900px){ .wrap{max-width:1080px; padding:22px 28px 48px} }
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.brand{display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:800; letter-spacing:.2em; color:var(--orange-deep)}
+.brand .dot{width:9px; height:9px; border-radius:50%; background:var(--orange); box-shadow:0 0 0 4px var(--orange-soft)}
+.stats{display:flex; gap:8px}
+.stat{background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:5px 11px; font-size:14px; box-shadow:var(--shadow)}
+.stat b{font-family:var(--font-head); font-size:16px; font-weight:400}
+.bar{display:flex; align-items:center; gap:10px; margin:2px 0 14px}
+.iconbtn{width:42px; height:42px; border-radius:14px; background:var(--paper); border:1.5px solid var(--line); font-size:19px; line-height:1; box-shadow:var(--shadow)}
+.iconbtn:active{transform:translateY(1px)}
+.bartitle{font-family:var(--font-head); font-size:19px; flex:1}
+.barbonus{min-width:42px; text-align:right; font-size:14px; color:var(--ink-soft)}
+
+/* ---------- hero ---------- */
+.hero{position:relative; overflow:hidden; border-radius:var(--r-lg); background:linear-gradient(160deg,var(--paper) 0%,var(--paper2) 100%); border:1.5px solid var(--line); box-shadow:var(--shadow); padding:20px 18px 18px; margin-bottom:12px}
+.hero:after{content:""; position:absolute; right:-70px; top:-70px; width:220px; height:220px; border-radius:50%;
+  background:repeating-radial-gradient(circle at center, rgba(242,106,33,.13) 0 2px, transparent 2px 12px)}
+.hero h1{position:relative; font-size:29px; line-height:1.24; margin-bottom:6px}
+.hero .sub{position:relative; color:var(--ink-soft); font-size:14.5px}
+.hero .masterline{position:relative; margin-top:12px; display:inline-block; background:var(--orange-soft); color:var(--orange-deep); font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px}
+.hero .masterline b{font-family:var(--font-head); font-size:16px; font-weight:400}
+@media (min-width:900px){ .hero h1{font-size:34px} }
+
+/* ---------- preference pills ---------- */
+.prefs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+.pill{display:flex; align-items:center; gap:6px; background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:8px 13px; font-size:13.5px; font-weight:600; color:var(--ink-soft)}
+.pill .sw{width:30px; height:18px; border-radius:999px; background:#D9C9B7; position:relative; transition:.18s}
+.pill .sw:after{content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:.18s}
+.pill.on{color:var(--orange-deep); border-color:var(--orange); background:var(--orange-soft)}
+.pill.on .sw{background:var(--orange)}
+.pill.on .sw:after{left:14px}
+
+/* ---------- quick buttons ---------- */
+.quick{display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:20px}
+@media (min-width:480px){ .quick{grid-template-columns:1fr 1fr} .quick .q3{grid-column:1 / -1} }
+.qbtn{display:flex; align-items:center; gap:11px; text-align:left; background:var(--paper); border:1.5px solid var(--line); border-radius:var(--r-md); padding:13px 14px; box-shadow:var(--shadow); min-height:70px}
+.qbtn:active{transform:translateY(2px)}
+.qbtn .qi{font-size:24px; line-height:1}
+.qbtn b{display:block; font-size:15px; font-weight:800}
+.qbtn small{display:block; color:var(--ink-soft); font-size:12px; margin-top:2px}
+.qbtn.q1{border-color:var(--orange)}
+.qbtn.q2{border-color:var(--teal)}
+.qbtn.q3{border-color:var(--violet)}
+@media (min-width:900px){ .quick{grid-template-columns:repeat(3,1fr)} .quick .q3{grid-column:auto} }
+
+/* ---------- sections ---------- */
+.sec{font-size:15px; color:var(--ink-soft); letter-spacing:.06em; margin:4px 0 10px; display:flex; align-items:center; gap:8px}
+.sec:after{content:""; flex:1; height:1.5px; background:var(--line); border-radius:2px}
+.ugrid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+@media (min-width:600px){ .ugrid{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:900px){ .ugrid{grid-template-columns:repeat(6,1fr); gap:12px} }
+.utile{display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; background:var(--paper); border:1.5px solid var(--line); border-radius:var(--r-md); padding:10px 10px 9px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.utile:before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--orange)}
+.utile.g2:before{background:var(--teal)} .utile.g3:before{background:var(--violet)}
+.utile:active{transform:translateY(2px)}
+.un{font-family:var(--font-head); font-size:22px; line-height:1; color:var(--orange-deep)}
+.utile.g2 .un{color:var(--teal)} .utile.g3 .un{color:var(--violet)}
+.utt{font-size:10.5px; line-height:1.25; color:var(--ink-soft); height:2.5em; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; word-break:keep-all}
+.udots{display:flex; gap:2px; margin-top:2px; flex-wrap:wrap}
+.udots i{width:5px; height:5px; border-radius:50%; background:var(--line)}
+.udots i.on{background:var(--orange)} .utile.g2 .udots i.on{background:var(--teal)} .utile.g3 .udots i.on{background:var(--violet)}
+.umeta{font-size:10px; color:var(--ink-soft); margin-top:1px}
+.note{margin-top:18px; text-align:center; font-size:12px; color:var(--ink-soft)}
+@media (min-width:900px){ .utt{font-size:11.5px} }
+
+/* ---------- unit head ---------- */
+.uhead{border-radius:var(--r-lg); padding:18px; margin-bottom:14px; border:1.5px solid var(--line); box-shadow:var(--shadow);
+  background:linear-gradient(150deg,var(--orange-soft),var(--paper))}
+.uhead.g2{background:linear-gradient(150deg,var(--teal-soft),var(--paper))}
+.uhead.g3{background:linear-gradient(150deg,var(--violet-soft),var(--paper))}
+.genre{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px}
+.uhead h1{font-size:23px; line-height:1.25; margin-bottom:6px; word-break:keep-all}
+.uhead p{font-size:13px; color:var(--ink-soft)}
+.bigbtn{display:flex; width:100%; align-items:center; justify-content:center; gap:8px; padding:15px; border-radius:var(--r-md);
+  background:var(--ink); color:var(--cream); font-size:16px; font-weight:800; box-shadow:var(--shadow); margin-bottom:12px}
+.bigbtn:active{transform:translateY(2px)}
+.modes{display:grid; grid-template-columns:1fr; gap:10px}
+@media (min-width:600px){ .modes{grid-template-columns:1fr 1fr} }
+.mbtn{display:flex; align-items:center; gap:12px; text-align:left; background:var(--paper); border:1.5px solid var(--line); border-radius:var(--r-md); padding:13px; box-shadow:var(--shadow)}
+.mbtn:active{transform:translateY(2px)}
+.mbtn .mi{font-size:22px}
+.mbtn b{display:block; font-size:15px}
+.mbtn small{display:block; font-size:12px; color:var(--ink-soft); margin-top:2px}
+
+/* ---------- quiz ---------- */
+.qprog{flex:1; height:10px; border-radius:999px; background:var(--paper2); border:1.5px solid var(--line); overflow:hidden}
+.qprog i{display:block; height:100%; background:linear-gradient(90deg,var(--orange),#FFB066); border-radius:999px; transition:width .25s}
+.qcount{font-family:var(--font-head); font-size:15px; color:var(--ink-soft); min-width:46px; text-align:right}
+.combo{position:fixed; left:50%; top:14px; transform:translate(-50%,-12px); background:var(--orange); color:#fff; font-weight:800; font-size:13px; padding:6px 14px; border-radius:999px; box-shadow:0 8px 20px -8px var(--orange); opacity:0; pointer-events:none; transition:.25s; z-index:20}
+.combo.show{opacity:1; transform:translate(-50%,0)}
+
+.qcard{background:var(--paper); border:1.5px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow); padding:18px 16px 20px; text-align:center; position:relative; margin-bottom:12px}
+.qtype{display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--orange-deep); background:var(--orange-soft); padding:5px 11px; border-radius:999px; margin-bottom:14px}
+.qcard.listen .qtype{color:var(--teal); background:var(--teal-soft)}
+.qcard.syn .qtype{color:var(--violet); background:var(--violet-soft)}
+.qcard.cloze .qtype{color:var(--rose-deep,#A6114A); background:var(--rose-soft)}
+
+.speaker{width:86px; height:86px; border-radius:50%; margin:2px auto 14px; display:flex; align-items:center; justify-content:center; font-size:34px;
+  background:linear-gradient(150deg,#FFA968,var(--orange) 60%,var(--orange-deep)); color:#fff; position:relative;
+  box-shadow:0 12px 24px -12px rgba(201,78,12,.9); border:0}
+.speaker:active{transform:scale(.96)}
+.speaker .rings{position:absolute; inset:0; border-radius:50%; pointer-events:none}
+.speaker .rings:before,.speaker .rings:after{content:""; position:absolute; inset:-2px; border-radius:50%; border:2.5px solid var(--orange); opacity:0}
+.speaker.speaking .rings:before{animation:ring 1.4s ease-out infinite}
+.speaker.speaking .rings:after{animation:ring 1.4s ease-out .5s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+
+.qword{font-family:var(--font-head); font-size:40px; line-height:1.1; letter-spacing:-.01em; word-break:break-word}
+.qword.blur{filter:blur(14px); opacity:.35; user-select:none}
+.qword.hid{letter-spacing:.12em; color:var(--ink-soft); font-size:60px; line-height:1.05; opacity:.55}
+.qipa{font-size:17px; color:var(--orange-deep); font-weight:700; margin-top:6px; letter-spacing:.02em}
+.qipa.off{visibility:hidden}
+.qko{font-size:15px; color:var(--ink-soft); margin-top:2px}
+.qask{margin-top:14px; font-size:14.5px; color:var(--ink-soft); font-weight:600}
+.qsent{font-size:20px; font-weight:700; line-height:1.55; text-align:left; padding:6px 4px 2px; word-break:keep-all}
+.qsent .blank{display:inline-block; min-width:92px; border-bottom:3px solid var(--orange); color:transparent; transform:translateY(-2px)}
+.qhint{margin-top:10px; font-size:13.5px; color:var(--ink-soft); background:var(--paper2); border-radius:var(--r-sm); padding:8px 10px; text-align:left; display:none}
+.qhint.show{display:block}
+@media (min-width:900px){ .qword{font-size:48px} .qsent{font-size:22px} }
+
+.options{display:grid; grid-template-columns:1fr; gap:9px; margin-bottom:12px}
+@media (min-width:760px){ .options{grid-template-columns:1fr 1fr} }
+.opt{position:relative; display:flex; align-items:center; gap:10px; text-align:left; background:var(--paper); border:2px solid var(--line); border-radius:var(--r-md);
+  padding:14px 15px; font-size:16px; font-weight:600; min-height:58px; box-shadow:var(--shadow); transition:.15s; word-break:keep-all}
+.opt .num{flex:none; width:26px; height:26px; border-radius:9px; background:var(--paper2); color:var(--ink-soft); font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.opt:active{transform:translateY(2px)}
+.options.locked .opt{cursor:default}
+.opt.ok{border-color:var(--teal); background:var(--teal-soft); color:var(--ink)}
+.opt.ok .num{background:var(--teal); color:#fff}
+.opt.no{border-color:var(--rose); background:var(--rose-soft)}
+.opt.no .num{background:var(--rose); color:#fff}
+.opt.dim{opacity:.45}
+
+.fb{border-radius:var(--r-lg); border:2px solid var(--teal); background:var(--teal-soft); padding:15px 16px; margin-bottom:12px}
+.fb.no{border-color:var(--rose); background:var(--rose-soft)}
+.fbhead{font-family:var(--font-head); font-size:20px; margin-bottom:8px}
+.fbword{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:2px}
+.fbword b{font-family:var(--font-head); font-size:25px; font-weight:400}
+.fbword .ipa{color:var(--orange-deep); font-weight:700; font-size:14.5px}
+.fbword .mini{margin-left:auto; padding:5px 10px}
+.fbko{color:var(--ink-soft); font-size:13.5px; margin-bottom:4px; letter-spacing:.02em}
+.fbmean{font-size:14.5px; font-weight:700; margin-bottom:6px}
+.fbex{font-size:14px; line-height:1.5}
+.fbexko{font-size:13px; color:var(--ink-soft); margin-top:2px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+.chip{font-size:12px; font-weight:700; padding:4px 9px; border-radius:999px; background:var(--paper); border:1.5px solid var(--line); color:var(--ink-soft)}
+.chip.syn{color:var(--teal); border-color:var(--teal)}
+.chip.ant{color:var(--rose); border-color:var(--rose)}
+.nextbtn{width:100%; margin-top:12px; padding:14px; border-radius:var(--r-md); background:var(--ink); color:var(--cream); font-size:16px; font-weight:800}
+.nextbtn:active{transform:translateY(2px)}
+
+.qfoot{display:flex; flex-direction:column; align-items:center; gap:9px; padding-bottom:6px}
+.toggles{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.speed{display:flex; background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:3px}
+.speed button{padding:7px 13px; border-radius:999px; font-size:13px; font-weight:700; color:var(--ink-soft)}
+.speed button.on{background:var(--orange); color:#fff}
+.mini{background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:8px 13px; font-size:13px; font-weight:700; color:var(--ink-soft)}
+.mini.on{background:var(--orange-soft); color:var(--orange-deep); border-color:var(--orange)}
+.sos{width:100%; margin-top:6px; text-align:center; font-size:12.5px; color:var(--ink-soft); background:var(--paper2); border-radius:var(--r-sm); padding:9px 12px}
+
+/* ---------- cards ---------- */
+.cwrap{position:relative}
+.card{background:var(--paper); border:1.5px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow); padding:22px 18px 20px; text-align:center; touch-action:pan-y}
+.ctop{display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:800; letter-spacing:.1em; color:var(--ink-soft); margin-bottom:16px}
+.ctop .mstar{color:var(--orange)}
+.cword{font-family:var(--font-head); font-size:44px; line-height:1.05; word-break:break-word}
+.cipa{font-size:20px; color:var(--orange-deep); font-weight:700; margin-top:8px}
+.cko{font-size:15px; color:var(--ink-soft); margin-top:3px; letter-spacing:.02em}
+.speakrow{display:flex; gap:8px; justify-content:center; margin:16px 0 14px; flex-wrap:wrap}
+.spk{width:62px; height:62px; border-radius:50%; background:linear-gradient(150deg,#FFA968,var(--orange)); color:#fff; font-size:24px;
+  box-shadow:0 10px 20px -12px rgba(201,78,12,.9); position:relative}
+.spk.small{width:auto; height:44px; padding:0 16px; font-size:14px; font-weight:800; border-radius:999px; background:var(--paper); color:var(--ink); border:1.5px solid var(--line); box-shadow:var(--shadow)}
+.spk:active{transform:scale(.97)}
+.spk.speaking{animation:pulse .8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.cpos{display:inline-block; font-size:12px; font-weight:800; color:var(--orange-deep); background:var(--orange-soft); border-radius:999px; padding:3px 10px}
+.cmean{font-size:19px; font-weight:800; margin:7px 0 12px}
+.cex{font-size:15.5px; line-height:1.55; background:var(--paper2); border-radius:var(--r-md); padding:12px; text-align:left}
+.cex b{color:var(--orange-deep)}
+.cexko{font-size:13.5px; color:var(--ink-soft); margin-top:8px; text-align:left; line-height:1.5}
+.card .chips{justify-content:center}
+.cnav{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px}
+.navbtn{flex:1; padding:14px; border-radius:var(--r-md); background:var(--paper); border:1.5px solid var(--line); font-size:15px; font-weight:800; box-shadow:var(--shadow)}
+.navbtn:disabled{opacity:.35}
+.cncount{font-family:var(--font-head); font-size:16px; color:var(--ink-soft); min-width:64px; text-align:center}
+
+/* ---------- result ---------- */
+.result{text-align:center}
+.medal{font-size:64px; line-height:1; margin:8px 0 4px; animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.result h1{font-size:26px; margin-bottom:6px}
+.result .rsum{color:var(--ink-soft); font-size:14px; margin-bottom:16px}
+.rgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:16px}
+.rgrid > div{background:var(--paper); border:1.5px solid var(--line); border-radius:var(--r-md); padding:12px 6px; box-shadow:var(--shadow)}
+.rgrid b{display:block; font-family:var(--font-head); font-size:26px; font-weight:400; color:var(--orange-deep)}
+.rgrid small{font-size:12px; color:var(--ink-soft)}
+.rlist{text-align:left; background:var(--paper); border:1.5px solid var(--line); border-radius:var(--r-md); padding:12px; margin-bottom:14px}
+.rlist h3{font-size:14px; color:var(--ink-soft); margin-bottom:8px}
+.rrow{display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px dashed var(--line); font-size:14.5px}
+.rrow:first-of-type{border-top:0}
+.rrow b{font-weight:800}
+.rrow span{color:var(--ink-soft); font-size:13px; flex:1}
+.rrow .mini{flex:none; padding:5px 10px}
+.result .bigbtn{margin-bottom:9px}
+.ghost{width:100%; padding:14px; border-radius:var(--r-md); background:var(--paper); border:1.5px solid var(--line); font-size:15px; font-weight:800; margin-bottom:9px; box-shadow:var(--shadow)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translate(-50%,14px); background:var(--ink); color:var(--cream);
+  font-size:13px; font-weight:600; padding:11px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:.22s; z-index:50; max-width:90vw; text-align:center}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* Units 1-6 — Sadlier Vocabulary Workshop Level Orange */
+const UNITS_A = [
+{n:1,title:"Diary of a Rising Star",genre:"Diary Entries",words:[
+{w:"celebrity",ipa:"səˈlebrəti",ko:"설-레브-러티",pos:"명사",mean:"유명 인사, 연예인",ex:"Her paintings made her a celebrity in the art world.",exKo:"그녀의 그림 덕분에 그녀는 미술계의 유명 인사가 되었다.",syn:["star","famous person"],ant:["nobody","unknown person"]},
+{w:"counsel",ipa:"ˈkaʊnsəl",ko:"카운-슬",pos:"동사·명사",mean:"조언하다 / 조언, 충고; 변호사",ex:"Our coach tried to counsel us on how to accept defeat.",exKo:"우리 코치는 우리에게 패배를 받아들이는 법을 조언해 주려 했다.",syn:["advise","guidance"],ant:["mislead"]},
+{w:"demonstrate",ipa:"ˈdemənstreɪt",ko:"데-먼-스트레이트",pos:"동사",mean:"증명하다, 시범을 보여 주다; 시위하다",ex:"To become a band member, you must demonstrate some musical skill.",exKo:"밴드 단원이 되려면 음악적 재능을 보여 주어야 한다.",syn:["show","illustrate","prove"],ant:["hide","conceal"]},
+{w:"drowsy",ipa:"ˈdraʊzi",ko:"드라우-지",pos:"형용사",mean:"졸리는, 나른한",ex:"After eating that big dinner, I felt too drowsy to read.",exKo:"그 큰 저녁을 먹고 나니 너무 졸려서 책을 읽을 수 없었다.",syn:["sleepy","tired"],ant:["awake","alert"]},
+{w:"essential",ipa:"ɪˈsenʃəl",ko:"이-센-셜",pos:"형용사·명사",mean:"필수적인 / 필수 요소",ex:"Food, water, and shelter are essential to survival.",exKo:"먹을 것, 물, 집은 살아가는 데 꼭 필요하다.",syn:["necessary","vital"],ant:["unnecessary","minor"]},
+{w:"hardship",ipa:"ˈhɑːrdʃɪp",ko:"하드-십",pos:"명사",mean:"고난, 어려움, 역경",ex:"The pioneers had to live with many a hardship.",exKo:"개척자들은 많은 고난을 견디며 살아야 했다.",syn:["difficulty","ordeal"],ant:["comfort","ease"]},
+{w:"haul",ipa:"hɔːl",ko:"홀",pos:"동사·명사",mean:"(힘껏) 끌다, 운반하다 / 한 번에 잡은 양, 수확",ex:"Trucks haul all kinds of goods over the nation's highways.",exKo:"트럭은 온갖 물건을 나라의 고속도로로 실어 나른다.",syn:["drag","carry","lug"],ant:["push"]},
+{w:"humble",ipa:"ˈhʌmbəl",ko:"험-블",pos:"형용사·동사",mean:"겸손한, 낮은, 초라한 / 기를 꺾다",ex:"The family lived in a humble cottage by the sea.",exKo:"그 가족은 바닷가의 초라한 오두막에서 살았다.",syn:["modest","simple"],ant:["proud","arrogant"]},
+{w:"pledge",ipa:"pledʒ",ko:"플레지",pos:"명사·동사",mean:"서약, 약속(금) / 서약하다, 약속하다",ex:"Each student made a pledge to read every day.",exKo:"학생마다 날마다 책을 읽겠다고 서약했다.",syn:["promise","vow"],ant:[]},
+{w:"sincere",ipa:"sɪnˈsɪr",ko:"신-시어",pos:"형용사",mean:"진실한, 진심 어린",ex:"They offered a sincere apology for being late.",exKo:"그들은 늦은 것에 대해 진심으로 사과했다.",syn:["genuine","honest"],ant:["false","insincere"]},
+{w:"stampede",ipa:"stæmˈpiːd",ko:"스탬-피드",pos:"명사·동사",mean:"(놀란 짐승·사람의) 우르르 몰림 / 우르르 달아나다",ex:"The flood forced a stampede of cattle to higher ground.",exKo:"홍수 때문에 소 떼가 우르르 높은 곳으로 몰려갔다.",syn:["rush","panic"],ant:["stroll","wander"]},
+{w:"suitable",ipa:"ˈsuːtəbəl",ko:"수-터-블",pos:"형용사",mean:"적합한, 알맞은",ex:"I'm going shopping for a suitable outfit for the party.",exKo:"파티에 알맞은 옷을 사러 갈 거야.",syn:["proper","fitting"],ant:["unsuitable","improper"]}
+]},
+{n:2,title:"Spring Training: A New Beginning",genre:"Informational Article",words:[
+{w:"annual",ipa:"ˈænjuəl",ko:"애-뉴-얼",pos:"형용사",mean:"해마다의, 연례의",ex:"Our school holds an annual science fair in May.",exKo:"우리 학교는 해마다 5월에 과학 축제를 연다.",syn:["yearly","once a year"],ant:[]},
+{w:"basic",ipa:"ˈbeɪsɪk",ko:"베이-식",pos:"형용사",mean:"기본적인, 근본의",ex:"You need to learn the basic rules before you play.",exKo:"경기를 하기 전에 기본 규칙을 배워야 한다.",syn:["fundamental","simple"],ant:["advanced"]},
+{w:"competition",ipa:"ˌkɑːmpəˈtɪʃən",ko:"캄-퍼-티-션",pos:"명사",mean:"경쟁, 시합",ex:"The spelling competition was held in the gym.",exKo:"철자 시합이 체육관에서 열렸다.",syn:["contest","rivalry"],ant:["cooperation"]},
+{w:"contract",ipa:"ˈkɑːntrækt",ko:"칸-트랙트",pos:"명사·동사",mean:"계약(서) / 줄어들다, 계약하다",ex:"The player signed a contract with the team.",exKo:"그 선수는 팀과 계약서에 서명했다.",syn:["agreement","deal"],ant:["cancel"]},
+{w:"dismiss",ipa:"dɪsˈmɪs",ko:"디스-미스",pos:"동사",mean:"해고하다, 내보내다, (생각을) 떨쳐 버리다",ex:"The coach had to dismiss two players from the team.",exKo:"코치는 두 선수를 팀에서 내보내야 했다.",syn:["fire","send away"],ant:["hire","keep"]},
+{w:"neglect",ipa:"nɪˈɡlekt",ko:"니-글렉트",pos:"동사·명사",mean:"소홀히 하다, 무시하다 / 방치",ex:"Don't neglect your homework during the break.",exKo:"방학 동안 숙제를 소홀히 하지 마라.",syn:["ignore","overlook"],ant:["care for","tend"]},
+{w:"obtain",ipa:"əbˈteɪn",ko:"업-테인",pos:"동사",mean:"얻다, 획득하다",ex:"You must obtain a pass to enter the locker room.",exKo:"탈의실에 들어가려면 출입증을 받아야 한다.",syn:["get","acquire"],ant:["lose"]},
+{w:"portion",ipa:"ˈpɔːrʃən",ko:"포-션",pos:"명사",mean:"부분, 1인분, 몫",ex:"I ate only a small portion of the cake.",exKo:"나는 케이크를 조금밖에 먹지 않았다.",syn:["part","share"],ant:["whole"]},
+{w:"recall",ipa:"rɪˈkɔːl",ko:"리-콜",pos:"동사·명사",mean:"기억해 내다, 상기하다 / 회수, 소환",ex:"I can't recall the name of that song.",exKo:"그 노래 제목이 기억나지 않아.",syn:["remember","recollect"],ant:["forget"]},
+{w:"sponsor",ipa:"ˈspɑːnsər",ko:"스판-서",pos:"명사·동사",mean:"후원자 / 후원하다",ex:"A local store agreed to sponsor our baseball team.",exKo:"동네 가게가 우리 야구팀을 후원하기로 했다.",syn:["supporter","backer"],ant:["opponent"]},
+{w:"stern",ipa:"stɜːrn",ko:"스턴",pos:"형용사",mean:"엄격한, 단호한",ex:"The stern coach made us run one more lap.",exKo:"엄격한 코치가 우리에게 한 바퀴 더 뛰라고 했다.",syn:["strict","severe"],ant:["lenient","gentle"]},
+{w:"vacant",ipa:"ˈveɪkənt",ko:"베이-컨트",pos:"형용사",mean:"비어 있는, 빈; (표정이) 멍한",ex:"The seat next to me was still vacant.",exKo:"내 옆자리는 아직 비어 있었다.",syn:["empty","unoccupied"],ant:["occupied","full"]}
+]},
+{n:3,title:"The Goat Herder and the Wild Goats",genre:"an Aesop Fable",words:[
+{w:"attractive",ipa:"əˈtræktɪv",ko:"어-트랙-티브",pos:"형용사",mean:"매력적인, 마음을 끄는",ex:"The herder found an attractive cave for his goats.",exKo:"염소지기는 염소들에게 매력적인 동굴을 찾아 주었다.",syn:["appealing","charming"],ant:["unattractive","repulsive"]},
+{w:"burden",ipa:"ˈbɜːrdən",ko:"버-든",pos:"명사·동사",mean:"짐, 부담 / 짐을 지우다",ex:"The heavy bag was a burden on the long walk.",exKo:"무거운 가방은 긴 걸음에 큰 짐이었다.",syn:["load","weight"],ant:["relief"]},
+{w:"consent",ipa:"kənˈsent",ko:"컨-센트",pos:"동사·명사",mean:"동의하다 / 동의, 허락",ex:"My parents gave consent for the field trip.",exKo:"부모님이 현장 학습을 허락해 주셨다.",syn:["agree","permission"],ant:["refuse","forbid"]},
+{w:"dependable",ipa:"dɪˈpendəbəl",ko:"디-펜-더-블",pos:"형용사",mean:"믿을 수 있는, 의지가 되는",ex:"The dependable goat always returned at sunset.",exKo:"믿음직한 그 염소는 해질녘이면 늘 돌아왔다.",syn:["reliable","trustworthy"],ant:["unreliable"]},
+{w:"indicate",ipa:"ˈɪndɪkeɪt",ko:"인-디-케이트",pos:"동사",mean:"가리키다, 나타내다",ex:"Dark clouds indicate that rain is coming.",exKo:"먹구름은 비가 올 것을 알려 준다.",syn:["show","point out"],ant:["hide"]},
+{w:"previous",ipa:"ˈpriːviəs",ko:"프리-비-어스",pos:"형용사",mean:"이전의, 앞의",ex:"The previous owner kept the garden beautiful.",exKo:"이전 주인은 정원을 아름답게 가꾸었다.",syn:["earlier","former"],ant:["following","next"]},
+{w:"qualify",ipa:"ˈkwɑːləfaɪ",ko:"콸-러-파이",pos:"동사",mean:"자격을 얻다, 자격을 주다",ex:"You must win twice to qualify for the finals.",exKo:"결승에 나가려면 두 번 이겨야 한다.",syn:["earn a place","be fit"],ant:["disqualify"]},
+{w:"response",ipa:"rɪˈspɑːns",ko:"리-스판스",pos:"명사",mean:"대답, 응답, 반응",ex:"The goats gave no response to the herder's call.",exKo:"염소들은 염소지기의 부름에 아무 대답도 하지 않았다.",syn:["answer","reply"],ant:["question"]},
+{w:"shabby",ipa:"ˈʃæbi",ko:"샤-비",pos:"형용사",mean:"낡아 빠진, 초라한; 야박한",ex:"The herder wore a shabby coat all winter.",exKo:"염소지기는 겨우내 낡은 외투를 입었다.",syn:["worn","ragged"],ant:["neat","new"]},
+{w:"thaw",ipa:"θɔː",ko:"쏘",pos:"동사·명사",mean:"녹다, 녹이다 / 해빙",ex:"The snow began to thaw in the warm sun.",exKo:"따뜻한 햇살에 눈이 녹기 시작했다.",syn:["melt","warm up"],ant:["freeze"]},
+{w:"urgent",ipa:"ˈɜːrdʒənt",ko:"어-전트",pos:"형용사",mean:"긴급한, 시급한",ex:"The herder had an urgent need for water.",exKo:"염소지기는 물이 급히 필요했다.",syn:["pressing","immediate"],ant:["unimportant","slow"]},
+{w:"vanity",ipa:"ˈvænəti",ko:"배-너-티",pos:"명사",mean:"허영심, 자만",ex:"The goat's vanity made it admire its own shadow.",exKo:"그 염소는 허영심 때문에 제 그림자를 바라보며 우쭐댔다.",syn:["pride","conceit"],ant:["modesty","humility"]}
+]},
+{n:4,title:"The FBI",genre:"Magazine Article",words:[
+{w:"ambush",ipa:"ˈæmbʊʃ",ko:"앰-부시",pos:"명사·동사",mean:"매복 / 매복하다, 습격하다",ex:"The agents waited in ambush in the dark alley.",exKo:"요원들은 어두운 골목에서 매복해 기다렸다.",syn:["surprise attack","trap"],ant:["open attack"]},
+{w:"calculate",ipa:"ˈkælkjəleɪt",ko:"캘-큐-레이트",pos:"동사",mean:"계산하다, 추정하다",ex:"The agents calculated how long the trip would take.",exKo:"요원들은 그 여행에 얼마나 걸릴지 계산했다.",syn:["figure out","compute"],ant:["guess"]},
+{w:"contribute",ipa:"kənˈtrɪbjuːt",ko:"컨-트리-뷰트",pos:"동사",mean:"기여하다, 기부하다",ex:"Everyone on the team can contribute useful ideas.",exKo:"팀의 모든 사람이 쓸모 있는 생각을 보탤 수 있다.",syn:["give","add"],ant:["withhold"]},
+{w:"dread",ipa:"dred",ko:"드레드",pos:"동사·명사",mean:"몹시 두려워하다 / 큰 두려움",ex:"I dread speaking in front of a large crowd.",exKo:"나는 많은 사람 앞에서 말하는 것이 몹시 두렵다.",syn:["fear","be afraid of"],ant:["welcome"]},
+{w:"employ",ipa:"ɪmˈplɔɪ",ko:"임-플로이",pos:"동사",mean:"고용하다, 사용하다",ex:"The FBI employs thousands of people around the country.",exKo:"FBI는 전국에서 수천 명을 고용하고 있다.",syn:["hire","use"],ant:["fire","dismiss"]},
+{w:"extend",ipa:"ɪkˈstend",ko:"익-스텐드",pos:"동사",mean:"늘이다, 확장하다, 건네다",ex:"The agents decided to extend the search by one day.",exKo:"요원들은 수색을 하루 더 늘리기로 했다.",syn:["lengthen","stretch"],ant:["shorten","reduce"]},
+{w:"frantic",ipa:"ˈfræntɪk",ko:"프랜-틱",pos:"형용사",mean:"미칠 듯이 서두는, 정신없는",ex:"There was a frantic search for the missing file.",exKo:"사라진 서류를 찾느라 정신없이 뒤졌다.",syn:["desperate","wild"],ant:["calm","relaxed"]},
+{w:"initial",ipa:"ɪˈnɪʃəl",ko:"이-니-셜",pos:"형용사·명사",mean:"처음의, 최초의 / 머리글자",ex:"My initial guess turned out to be right.",exKo:"내 처음 짐작이 맞았다.",syn:["first","beginning"],ant:["final","last"]},
+{w:"routine",ipa:"ruːˈtiːn",ko:"루-틴",pos:"명사·형용사",mean:"정해진 일과 / 일상적인",ex:"Checking the doors is part of the guard's routine.",exKo:"문단속을 하는 것은 경비원의 일과 중 하나다.",syn:["habit","usual"],ant:["unusual","special"]},
+{w:"stun",ipa:"stʌn",ko:"스턴",pos:"동사",mean:"깜짝 놀라게 하다, 기절시키다",ex:"The news of the arrest stunned the whole town.",exKo:"체포 소식에 온 마을이 깜짝 놀랐다.",syn:["shock","amaze"],ant:["calm"]},
+{w:"sturdy",ipa:"ˈstɜːrdi",ko:"스터-디",pos:"형용사",mean:"튼튼한, 견고한",ex:"The agents wore sturdy boots for the long walk.",exKo:"요원들은 먼 길을 걷기 위해 튼튼한 부츠를 신었다.",syn:["strong","solid"],ant:["flimsy","weak"]},
+{w:"yield",ipa:"jiːld",ko:"이얼드",pos:"동사·명사",mean:"내다, 양보하다, 굴복하다 / 생산량",ex:"The old field yields enough corn for the village.",exKo:"그 오래된 밭은 마을에 충분한 옥수수를 낸다.",syn:["produce","give in"],ant:["resist","withhold"]}
+]},
+{n:5,title:"Chemistry in Action",genre:"Magazine Article",words:[
+{w:"antique",ipa:"ænˈtiːk",ko:"앤-티크",pos:"명사·형용사",mean:"골동품 / 아주 오래된",ex:"Grandma keeps an antique clock in the hallway.",exKo:"할머니는 복도에 오래된 골동품 시계를 두신다.",syn:["old","vintage"],ant:["modern","new"]},
+{w:"baggage",ipa:"ˈbæɡɪdʒ",ko:"배-기지",pos:"명사",mean:"짐, 수하물",ex:"We carried our baggage up the stairs.",exKo:"우리는 짐을 계단 위로 날랐다.",syn:["luggage","bags"],ant:[]},
+{w:"digest",ipa:"daɪˈdʒest",ko:"다이-제스트",pos:"동사·명사",mean:"소화하다, (정보를) 이해하다 / 요약",ex:"It takes time to digest such a big meal.",exKo:"그렇게 많이 먹은 것을 소화하려면 시간이 걸린다.",syn:["absorb","take in"],ant:[]},
+{w:"establish",ipa:"ɪˈstæblɪʃ",ko:"이-스탭-리시",pos:"동사",mean:"설립하다, 확립하다",ex:"The scientists will establish a new lab this year.",exKo:"과학자들은 올해 새 실험실을 세울 것이다.",syn:["set up","found"],ant:["destroy","abolish"]},
+{w:"eternal",ipa:"ɪˈtɜːrnəl",ko:"이-터-널",pos:"형용사",mean:"영원한, 끝없는",ex:"The stars seem eternal to us.",exKo:"별들은 우리에게 영원한 것처럼 보인다.",syn:["endless","everlasting"],ant:["temporary","brief"]},
+{w:"haste",ipa:"heɪst",ko:"헤이스트",pos:"명사",mean:"서두름, 급함",ex:"In her haste, she forgot her gloves.",exKo:"서두르다 보니 그녀는 장갑을 잊고 왔다.",syn:["hurry","speed"],ant:["delay","slowness"]},
+{w:"humid",ipa:"ˈhjuːmɪd",ko:"휴-미드",pos:"형용사",mean:"습한, 후텁지근한",ex:"The air in the lab was warm and humid.",exKo:"실험실 안의 공기는 따뜻하고 습했다.",syn:["damp","muggy"],ant:["dry"]},
+{w:"lash",ipa:"læʃ",ko:"래시",pos:"동사·명사",mean:"세차게 때리다, 채찍질하다 / 채찍",ex:"The rain lashed against the windows.",exKo:"비가 창문을 세차게 때렸다.",syn:["whip","strike"],ant:["pat"]},
+{w:"oppose",ipa:"əˈpoʊz",ko:"어-포즈",pos:"동사",mean:"반대하다, 맞서다",ex:"Some people oppose building a factory near the river.",exKo:"어떤 사람들은 강 근처에 공장을 짓는 것에 반대한다.",syn:["resist","be against"],ant:["support","agree"]},
+{w:"pioneer",ipa:"ˌpaɪəˈnɪr",ko:"파이-어-니어",pos:"명사·동사",mean:"개척자 / 개척하다",ex:"Marie Curie was a pioneer in the study of chemistry.",exKo:"마리 퀴리는 화학 연구의 개척자였다.",syn:["explorer","leader"],ant:["follower"]},
+{w:"sensible",ipa:"ˈsensəbəl",ko:"센-서-블",pos:"형용사",mean:"분별 있는, 합리적인",ex:"It is sensible to wear goggles in the lab.",exKo:"실험실에서는 보호 안경을 쓰는 것이 분별 있는 일이다.",syn:["wise","reasonable"],ant:["foolish","silly"]},
+{w:"worthy",ipa:"ˈwɜːrði",ko:"워-디",pos:"형용사",mean:"~할 가치가 있는, 훌륭한",ex:"Her discovery was worthy of a prize.",exKo:"그녀의 발견은 상을 받을 만한 것이었다.",syn:["deserving","valuable"],ant:["unworthy"]}
+]},
+{n:6,title:"Persephone, Goddess of Springtime",genre:"Greek Myth",words:[
+{w:"blossom",ipa:"ˈblɑːsəm",ko:"블라-섬",pos:"명사·동사",mean:"꽃 / 꽃이 피다",ex:"The first blossom on the tree means spring is here.",exKo:"나무에 첫 꽃이 피면 봄이 왔다는 뜻이다.",syn:["flower","bloom"],ant:["fade","wither"]},
+{w:"collide",ipa:"kəˈlaɪd",ko:"커-라이드",pos:"동사",mean:"충돌하다, 부딪치다",ex:"The two carts collided in the narrow street.",exKo:"두 수레가 좁은 길에서 부딪쳤다.",syn:["crash","bump"],ant:["avoid","miss"]},
+{w:"constant",ipa:"ˈkɑːnstənt",ko:"칸-스턴트",pos:"형용사",mean:"끊임없는, 일정한",ex:"The goddess heard the constant sound of the sea.",exKo:"여신은 끊임없이 들려오는 바다 소리를 들었다.",syn:["steady","continuous"],ant:["changing","irregular"]},
+{w:"content",ipa:"kənˈtent",ko:"컨-텐트",pos:"형용사·명사",mean:"만족한 / 내용(물)",ex:"Persephone was content in the sunny garden.",exKo:"페르세포네는 햇살 가득한 정원에서 만족해했다.",syn:["satisfied","happy"],ant:["unhappy","dissatisfied"]},
+{w:"distract",ipa:"dɪˈstrækt",ko:"디스-트랙트",pos:"동사",mean:"주의를 딴 데로 돌리다",ex:"The singing birds seemed to distract her.",exKo:"노래하는 새들이 그녀의 주의를 딴 데로 돌린 듯했다.",syn:["divert","disturb"],ant:["focus","concentrate"]},
+{w:"drought",ipa:"draʊt",ko:"드라우트",pos:"명사",mean:"가뭄",ex:"The long drought made the fields turn brown.",exKo:"오랜 가뭄에 들판이 갈색으로 변했다.",syn:["dry spell"],ant:["flood"]},
+{w:"foul",ipa:"faʊl",ko:"파울",pos:"형용사",mean:"더러운, 냄새나는; 비열한",ex:"A foul smell rose from the pond.",exKo:"연못에서 고약한 냄새가 올라왔다.",syn:["dirty","disgusting"],ant:["clean","pleasant"]},
+{w:"noble",ipa:"ˈnoʊbəl",ko:"노-블",pos:"형용사",mean:"고귀한, 귀족의; 용감한",ex:"The noble king welcomed the poor farmer.",exKo:"고귀한 왕은 가난한 농부를 반갑게 맞았다.",syn:["grand","honorable"],ant:["common","lowly"]},
+{w:"policy",ipa:"ˈpɑːləsi",ko:"파-러-시",pos:"명사",mean:"정책, 방침",ex:"The king made a policy of sharing the harvest.",exKo:"왕은 수확을 나누는 정책을 폈다.",syn:["rule","plan"],ant:[]},
+{w:"quiver",ipa:"ˈkwɪvər",ko:"퀴-버",pos:"동사·명사",mean:"가볍게 떨다 / 떨림",ex:"The leaves quivered in the cold wind.",exKo:"나뭇잎이 찬바람에 가볍게 떨렸다.",syn:["tremble","shiver"],ant:["steady"]},
+{w:"slight",ipa:"slaɪt",ko:"스라이드",pos:"형용사",mean:"약간의, 조금의; 가느다란",ex:"There was a slight chill in the air.",exKo:"공기 속에 약간의 냉기가 있었다.",syn:["small","tiny"],ant:["great","large"]},
+{w:"tidy",ipa:"ˈtaɪdi",ko:"타이-디",pos:"형용사·동사",mean:"깔끔한 / 정돈하다",ex:"The garden was tidy and full of flowers.",exKo:"정원은 깔끔했고 꽃이 가득했다.",syn:["neat","orderly"],ant:["messy"]}
+]}
+];
+
+/* Units 7-12 */
+const UNITS_B = [
+{n:7,title:"Let's Be Healthy!",genre:"Magazine Article",words:[
+{w:"accurate",ipa:"ˈækjərət",ko:"애-큐-럿",pos:"형용사",mean:"정확한",ex:"The doctor's accurate advice helped me get well.",exKo:"의사의 정확한 조언 덕분에 나는 나았다.",syn:["exact","correct"],ant:["wrong","inexact"]},
+{w:"alert",ipa:"əˈlɜːrt",ko:"어-런트",pos:"형용사·명사",mean:"정신이 번쩍 든, 기민한 / 경보",ex:"I felt more alert after a good night's sleep.",exKo:"푹 자고 나니 정신이 더 또렷해졌다.",syn:["watchful","awake"],ant:["drowsy","careless"]},
+{w:"ancestor",ipa:"ˈænsestər",ko:"앤-세스-터",pos:"명사",mean:"조상, 선조",ex:"My ancestor came to this town a hundred years ago.",exKo:"나의 선조는 백 년 전에 이 마을에 왔다.",syn:["forebear","forefather"],ant:["descendant"]},
+{w:"disaster",ipa:"dɪˈzæstər",ko:"디-재-스터",pos:"명사",mean:"재앙, 큰 실패",ex:"The flood was a disaster for the whole village.",exKo:"그 홍수는 온 마을에 재앙이었다.",syn:["catastrophe","tragedy"],ant:["blessing","success"]},
+{w:"elementary",ipa:"ˌeləˈmentəri",ko:"엘-러-멘-터-리",pos:"형용사",mean:"기초적인, 초보의",ex:"Washing your hands is an elementary rule of health.",exKo:"손을 씻는 것은 건강의 기초 규칙이다.",syn:["basic","simple"],ant:["advanced","complex"]},
+{w:"envy",ipa:"ˈenvi",ko:"엔-비",pos:"명사·동사",mean:"부러움 / 부러워하다",ex:"I felt a little envy when she won the race.",exKo:"그녀가 경주에서 이겼을 때 나는 조금 부러웠다.",syn:["jealousy"],ant:[]},
+{w:"epidemic",ipa:"ˌepɪˈdemɪk",ko:"에-피-데-믹",pos:"명사",mean:"유행병, 전염병",ex:"The flu epidemic kept many students home.",exKo:"독감 유행 때문에 많은 학생이 집에 있었다.",syn:["outbreak","disease"],ant:[]},
+{w:"feeble",ipa:"ˈfiːbəl",ko:"피-블",pos:"형용사",mean:"기운 없는, 약한",ex:"The sick dog was too feeble to walk.",exKo:"아픈 개는 너무 기운이 없어 걷지 못했다.",syn:["weak","frail"],ant:["strong","sturdy"]},
+{w:"penetrate",ipa:"ˈpenətreɪt",ko:"페-너-트레이트",pos:"동사",mean:"꿰뚫다, 침투하다",ex:"Cold wind can penetrate even a thick coat.",exKo:"찬바람은 두꺼운 외투도 꿰뚫을 수 있다.",syn:["pierce","go through"],ant:["block"]},
+{w:"romp",ipa:"rɑːmp",ko:"라ンプ",pos:"동사·명사",mean:"마구 뛰어놀다 / 뛰어놀기",ex:"The children romp in the yard after school.",exKo:"아이들은 방과 후 마당에서 마구 뛰어논다.",syn:["play","frolic"],ant:["rest"]},
+{w:"staple",ipa:"ˈsteɪpəl",ko:"스테이-플",pos:"명사·형용사",mean:"주된 먹을거리, 기본 식품 / 주요한",ex:"Rice is a staple in many countries.",exKo:"쌀은 많은 나라에서 주된 먹을거리다.",syn:["basic food","main item"],ant:["treat"]},
+{w:"survive",ipa:"sərˈvaɪv",ko:"서-바이브",pos:"동사",mean:"살아남다, 견뎌 내다",ex:"It is hard for a small plant to survive a cold winter.",exKo:"작은 식물이 추운 겨울을 견디기는 어렵다.",syn:["live through","endure"],ant:["die","perish"]}
+]},
+{n:8,title:"Hiking the Appalachian Trail",genre:"Journal Article",words:[
+{w:"awkward",ipa:"ˈɔːkwərd",ko:"오-쿼드",pos:"형용사",mean:"어색한, 서투른",ex:"My first step on the trail felt awkward.",exKo:"산길의 첫걸음은 어색하게 느껴졌다.",syn:["clumsy","uncomfortable"],ant:["graceful","comfortable"]},
+{w:"clatter",ipa:"ˈklætər",ko:"클래-터",pos:"명사·동사",mean:"덜컹거리는 소리 / 덜컹거리다",ex:"The pots fell with a loud clatter.",exKo:"냄비들이 요란한 소리를 내며 떨어졌다.",syn:["rattle","noise"],ant:["silence"]},
+{w:"gallant",ipa:"ˈɡælənt",ko:"갤-런트",pos:"형용사",mean:"용감한, 공손한, 멋진",ex:"The gallant hiker helped a stranger carry her pack.",exKo:"용감하고 친절한 등산객이 낯선 사람의 배낭을 대신 들어 주었다.",syn:["brave","noble"],ant:["cowardly"]},
+{w:"lukewarm",ipa:"ˌluːkˈwɔːrm",ko:"루크-워름",pos:"형용사",mean:"미지근한; 열의가 없는",ex:"The water in the bottle was lukewarm by noon.",exKo:"정오가 되자 물병 속 물이 미지근해졌다.",syn:["tepid","halfhearted"],ant:["boiling","cold"]},
+{w:"plentiful",ipa:"ˈplentɪfəl",ko:"플렌-티-풀",pos:"형용사",mean:"풍부한, 많은",ex:"Berries were plentiful along the ridge.",exKo:"능선을 따라 열매가 풍부했다.",syn:["abundant","rich"],ant:["scarce","rare"]},
+{w:"ration",ipa:"ˈræʃən",ko:"래-션",pos:"명사·동사",mean:"배급량 / 배급하다",ex:"Each hiker received a ration of bread and nuts.",exKo:"등산객마다 빵과 견과의 배급량을 받았다.",syn:["share","portion"],ant:[]},
+{w:"reserve",ipa:"rɪˈzɜːrv",ko:"리-저브",pos:"동사·명사",mean:"남겨 두다, 예약하다 / 예비, 보호 구역",ex:"We reserve an hour each evening for tea.",exKo:"우리는 저녁마다 차 마실 시간을 한 시간 남겨 둔다.",syn:["save","keep"],ant:["use up"]},
+{w:"scholar",ipa:"ˈskɑːlər",ko:"스카-러",pos:"명사",mean:"학자; 공부를 잘하는 학생",ex:"The scholar studied plants along the trail.",exKo:"그 학자는 산길을 따라 자라는 식물을 연구했다.",syn:["student","expert"],ant:[]},
+{w:"smolder",ipa:"ˈsmoʊldər",ko:"스몰-더",pos:"동사",mean:"(불씨로) 타다; (감정이) 속으로 끓다",ex:"The campfire smoldered until morning.",exKo:"모닥불은 아침까지 불씨로 타고 있었다.",syn:["burn slowly"],ant:["blaze"]},
+{w:"trudge",ipa:"trʌdʒ",ko:"트러지",pos:"동사",mean:"터벅터벅 걷다",ex:"We had to trudge uphill for three hours.",exKo:"우리는 세 시간 동안 터벅터벅 오르막을 걸어야 했다.",syn:["plod","tramp"],ant:["skip","dash"]},
+{w:"volunteer",ipa:"ˌvɑːlənˈtɪr",ko:"발-런-티어",pos:"명사·동사",mean:"자원봉사자 / 자원하다",ex:"She will volunteer to clean the trail this weekend.",exKo:"그녀는 이번 주말 산길 청소를 자원할 것이다.",syn:["helper","offer"],ant:["refuse"]},
+{w:"weary",ipa:"ˈwɪri",ko:"위-리",pos:"형용사",mean:"지친, 지루한",ex:"The weary hikers rested under a pine tree.",exKo:"지친 등산객들이 소나무 아래에서 쉬었다.",syn:["tired","exhausted"],ant:["fresh","energetic"]}
+]},
+{n:9,title:"The Wolf's Side of the Story",genre:"Fairy Tale Sequel",words:[
+{w:"convict",ipa:"kənˈvɪkt",ko:"컨-빅트",pos:"동사·명사",mean:"유죄를 선고하다 / 죄수",ex:"The village tried to convict the wolf of a crime he did not do.",exKo:"마을 사람들은 늑대가 하지 않은 죄로 유죄를 선고하려 했다.",syn:["find guilty","declare guilty"],ant:["acquit"]},
+{w:"discipline",ipa:"ˈdɪsəplɪn",ko:"디-서-플린",pos:"명사·동사",mean:"훈육, 규율 / 훈계하다",ex:"The farmer kept his sheep in strict discipline.",exKo:"농부는 양들을 엄격한 규율로 길렀다.",syn:["training","order"],ant:["chaos"]},
+{w:"dungeon",ipa:"ˈdʌndʒən",ko:"던-전",pos:"명사",mean:"(지하) 감옥, 토굴",ex:"The wolf was locked in a cold dungeon.",exKo:"늑대는 추운 지하 감옥에 갇혔다.",syn:["cell","prison"],ant:["freedom"]},
+{w:"earnest",ipa:"ˈɜːrnɪst",ko:"어-니스트",pos:"형용사",mean:"진지한, 열심인",ex:"The wolf made an earnest promise to change.",exKo:"늑대는 달라지겠다고 진지하게 약속했다.",syn:["serious","sincere"],ant:["joking","careless"]},
+{w:"enclose",ipa:"ɪnˈkloʊz",ko:"인-클로즈",pos:"동사",mean:"둘러싸다, (울타리로) 가두다; 동봉하다",ex:"The shepherd enclosed the sheep in a pen.",exKo:"양치기는 양들을 우리에 가두었다.",syn:["surround","fence in"],ant:["release","free"]},
+{w:"gradual",ipa:"ˈɡrædʒuəl",ko:"그래-주-얼",pos:"형용사",mean:"점진적인, 서서히 하는",ex:"There was a gradual change in the wolf's behavior.",exKo:"늑대의 행동에는 서서히 변화가 생겼다.",syn:["slow","steady"],ant:["sudden"]},
+{w:"grumble",ipa:"ˈɡrʌmbəl",ko:"그럼-블",pos:"동사",mean:"투덜거리다",ex:"The wolf began to grumble about the small meals.",exKo:"늑대는 적은 식사에 대해 투덜거리기 시작했다.",syn:["complain","mutter"],ant:["praise"]},
+{w:"jagged",ipa:"ˈdʒæɡɪd",ko:"재-기드",pos:"형용사",mean:"뾰족뾰족한, 들쭉날쭉한",ex:"Sharp, jagged rocks lined the path.",exKo:"길가에 날카롭고 뾰족한 바위가 늘어서 있었다.",syn:["rough","uneven"],ant:["smooth"]},
+{w:"nourish",ipa:"ˈnɜːrɪʃ",ko:"너-리시",pos:"동사",mean:"영양분을 주다, 키우다",ex:"Good food will nourish a growing lamb.",exKo:"좋은 먹이는 자라나는 어린 양을 튼튼하게 키운다.",syn:["feed","support"],ant:["starve"]},
+{w:"provision",ipa:"prəˈvɪʒən",ko:"프러-비-전",pos:"명사",mean:"공급(품), 식량; 준비",ex:"The farmer made provision for the long winter.",exKo:"농부는 긴 겨울을 대비해 식량을 준비했다.",syn:["supply","supplies"],ant:["shortage"]},
+{w:"treaty",ipa:"ˈtriːti",ko:"트리-티",pos:"명사",mean:"조약, 협정",ex:"The wolf and the shepherd signed a treaty of peace.",exKo:"늑대와 양치기는 평화 조약을 맺었다.",syn:["agreement","pact"],ant:["conflict"]},
+{w:"uneasy",ipa:"ʌnˈiːzi",ko:"언-이-지",pos:"형용사",mean:"불안한, 걱정스러운",ex:"The sheep felt uneasy when the wolf came near.",exKo:"늑대가 가까이 오자 양들은 불안해졌다.",syn:["nervous","worried"],ant:["calm","relaxed"]}
+]},
+{n:10,title:"Return of the Wolves",genre:"Magazine Article",words:[
+{w:"distress",ipa:"dɪˈstres",ko:"디-스트레스",pos:"명사·동사",mean:"고통, 괴로움 / 괴롭히다",ex:"The lost cub cried out in distress.",exKo:"길을 잃은 새끼 늑대가 괴로워하며 울부짖었다.",syn:["pain","trouble"],ant:["comfort"]},
+{w:"drench",ipa:"drentʃ",ko:"드렌치",pos:"동사",mean:"흠뻑 적시다",ex:"The storm drenched the forest floor.",exKo:"폭풍이 숲바닥을 흠뻑 적셨다.",syn:["soak","wet"],ant:["dry"]},
+{w:"dwell",ipa:"dwel",ko:"드웰",pos:"동사",mean:"살다, 거주하다",ex:"Wolves dwell in dens deep in the woods.",exKo:"늑대는 숲 깊은 굴에 산다.",syn:["live","reside"],ant:["leave"]},
+{w:"juvenile",ipa:"ˈdʒuːvənaɪl",ko:"주-버-나일",pos:"형용사·명사",mean:"어린, 미성년의 / 청소년",ex:"A juvenile wolf stays close to its mother.",exKo:"어린 늑대는 어미 곁을 떠나지 않는다.",syn:["young","youthful"],ant:["adult","mature"]},
+{w:"outstanding",ipa:"aʊtˈstændɪŋ",ko:"아웃-스탠-딩",pos:"형용사",mean:"뛰어난, 두드러진",ex:"The park does outstanding work protecting wolves.",exKo:"그 공원은 늑대를 보호하는 일을 뛰어나게 해내고 있다.",syn:["excellent","remarkable"],ant:["ordinary","poor"]},
+{w:"proceed",ipa:"prəˈsiːd",ko:"프러-시드",pos:"동사",mean:"계속 나아가다, 진행하다",ex:"The hikers proceeded slowly along the trail.",exKo:"등산객들은 산길을 따라 천천히 나아갔다.",syn:["continue","advance"],ant:["stop","retreat"]},
+{w:"register",ipa:"ˈredʒɪstər",ko:"레-지-스터",pos:"동사·명사",mean:"등록하다, 기록되다 / 명부",ex:"The ranger registers every wolf that is caught.",exKo:"관리인은 잡히는 늑대를 모두 기록한다.",syn:["record","enroll"],ant:[]},
+{w:"silt",ipa:"sɪlt",ko:"실트",pos:"명사",mean:"진흙, 미사(微沙)",ex:"Silt from the river made the water muddy.",exKo:"강에서 흘러온 진흙 때문에 물이 흐려졌다.",syn:["mud","sediment"],ant:[]},
+{w:"spree",ipa:"spriː",ko:"스프리",pos:"명사",mean:"들뜬 놀이, 마구 하는 짓",ex:"The wolves went on a howling spree at night.",exKo:"늑대들은 밤에 마구 울부짖으며 날뛰었다.",syn:["wild spree","binge"],ant:["rest"]},
+{w:"tardy",ipa:"ˈtɑːrdi",ko:"타-디",pos:"형용사",mean:"늦은, 지각하는",ex:"The tardy wolf missed the hunt.",exKo:"늦게 온 늑대는 사냥을 놓쳤다.",syn:["late","delayed"],ant:["early","prompt"]},
+{w:"unfit",ipa:"ʌnˈfɪt",ko:"언-핏",pos:"형용사",mean:"부적당한; 건강하지 않은",ex:"The old wolf was unfit for a long chase.",exKo:"늙은 늑대는 긴 추격전을 하기에 부적당했다.",syn:["unsuitable","unhealthy"],ant:["fit","suitable"]},
+{w:"variety",ipa:"vəˈraɪəti",ko:"버-라이-어-티",pos:"명사",mean:"여러 가지, 다양성",ex:"The park has a variety of plants and animals.",exKo:"그 공원에는 여러 가지 동식물이 있다.",syn:["many kinds","assortment"],ant:["sameness"]}
+]},
+{n:11,title:"Blockades Through the Centuries",genre:"Report",words:[
+{w:"blockade",ipa:"blɑːˈkeɪd",ko:"블라-케이드",pos:"명사·동사",mean:"봉쇄 / 봉쇄하다",ex:"The navy set up a blockade around the port.",exKo:"해군이 항구 주위를 봉쇄했다.",syn:["barrier","blockade line"],ant:["opening"]},
+{w:"chant",ipa:"tʃænt",ko:"챈트",pos:"동사·명사",mean:"(같은 말을) 반복해 노래하다 / 구호",ex:"The crowd began to chant the team's name.",exKo:"관중들이 팀 이름을 반복해 외치기 시작했다.",syn:["sing","recite"],ant:[]},
+{w:"despair",ipa:"dɪˈsper",ko:"디-스페어",pos:"명사·동사",mean:"절망 / 절망하다",ex:"The sailors were filled with despair after the storm.",exKo:"선원들은 폭풍 뒤에 절망에 사로잡혔다.",syn:["hopelessness"],ant:["hope"]},
+{w:"elevate",ipa:"ˈelɪveɪt",ko:"엘-러-베이트",pos:"동사",mean:"높이다, 올리다; 승진시키다",ex:"The tower elevates the flag above the city.",exKo:"그 탑은 깃발을 도시 위로 높이 올린다.",syn:["raise","lift"],ant:["lower"]},
+{w:"extraordinary",ipa:"ɪkˈstrɔːrdəneri",ko:"익-스트로-더-너-리",pos:"형용사",mean:"놀라운, 비범한",ex:"She showed extraordinary courage during the rescue.",exKo:"그녀는 구조 과정에서 놀라운 용기를 보였다.",syn:["amazing","remarkable"],ant:["ordinary","common"]},
+{w:"heroic",ipa:"hɪˈroʊɪk",ko:"히-로-익",pos:"형용사",mean:"영웅적인, 용감한",ex:"The soldiers made a heroic stand at the gate.",exKo:"병사들은 성문에서 영웅적인 저항을 했다.",syn:["brave","courageous"],ant:["cowardly"]},
+{w:"lance",ipa:"læns",ko:"랜스",pos:"명사",mean:"(기병의) 창, 긴 작대기",ex:"The knight raised his lance before the charge.",exKo:"기사는 돌격 전에 창을 높이 들었다.",syn:["spear","pike"],ant:[]},
+{w:"missionary",ipa:"ˈmɪʃəneri",ko:"미-셔-너-리",pos:"명사·형용사",mean:"선교사 / 선교의",ex:"The missionary traveled to teach in faraway villages.",exKo:"선교사는 먼 마을로 가르침을 전하러 갔다.",syn:["teacher","preacher"],ant:[]},
+{w:"pointless",ipa:"ˈpɔɪntləs",ko:"포인트-리스",pos:"형용사",mean:"무의미한, 목적 없는",ex:"It is pointless to argue about the past.",exKo:"지나간 일로 다투는 것은 무의미하다.",syn:["useless","senseless"],ant:["useful","meaningful"]},
+{w:"reflect",ipa:"rɪˈflekt",ko:"리-플렉트",pos:"동사",mean:"반사하다, 반영하다; 곰곰이 생각하다",ex:"The stone walls reflect the heat of the sun.",exKo:"돌벽이 태양의 열을 반사한다.",syn:["mirror","think over"],ant:["absorb"]},
+{w:"site",ipa:"saɪt",ko:"사이트",pos:"명사",mean:"장소, 위치, 터",ex:"The old fort sits on a site beside the river.",exKo:"옛 요새는 강 옆 터에 자리 잡고 있다.",syn:["location","place"],ant:[]},
+{w:"toxic",ipa:"ˈtɑːksɪk",ko:"탁-식",pos:"형용사",mean:"독성이 있는, 유독한",ex:"The blockaded harbor grew toxic with garbage.",exKo:"봉쇄된 항구는 쓰레기 때문에 유독해졌다.",syn:["poisonous","harmful"],ant:["harmless","safe"]}
+]},
+{n:12,title:"Extreme Forces of Nature",genre:"Journal Article",words:[
+{w:"bristle",ipa:"ˈbrɪsəl",ko:"브리-슬",pos:"동사·명사",mean:"(털이) 곤두서다, 화를 내다 / 뻣뻣한 털",ex:"The frightened cat bristled at the loud thunder.",exKo:"놀란 고양이가 요란한 천둥에 털을 곤두세웠다.",syn:["stiffen","seethe"],ant:["relax"]},
+{w:"circular",ipa:"ˈsɜːrkjələr",ko:"서-큐-러",pos:"형용사",mean:"원형의, 둥근",ex:"The storm had a circular shape on the radar.",exKo:"그 폭풍은 레이더에 원형으로 나타났다.",syn:["round","ring-shaped"],ant:["straight"]},
+{w:"coarse",ipa:"kɔːrs",ko:"코스",pos:"형용사",mean:"거친, 굵은; 무례한",ex:"The coarse sand scraped my feet.",exKo:"거친 모래가 내 발을 긁었다.",syn:["rough","harsh"],ant:["smooth","fine"]},
+{w:"discard",ipa:"dɪsˈkɑːrd",ko:"디스-카드",pos:"동사",mean:"버리다, 포기하다",ex:"People discard far too much trash during storms.",exKo:"사람들은 폭풍 때 너무 많은 쓰레기를 버린다.",syn:["throw away","dump"],ant:["keep"]},
+{w:"extreme",ipa:"ɪkˈstriːm",ko:"익-스트림",pos:"형용사·명사",mean:"극도의, 극심한 / 극한",ex:"The extreme heat dried up the whole lake.",exKo:"극심한 더위에 호수 전체가 말라 버렸다.",syn:["severe","intense"],ant:["mild","slight"]},
+{w:"focus",ipa:"ˈfoʊkəs",ko:"포-커스",pos:"동사·명사",mean:"초점을 맞추다 / 중심, 초점",ex:"Cameras focus on the eye of the storm.",exKo:"카메라는 폭풍의 눈에 초점을 맞춘다.",syn:["center","concentrate"],ant:["scatter"]},
+{w:"grasp",ipa:"ɡræsp",ko:"그래습",pos:"동사·명사",mean:"꽉 잡다, 이해하다 / 쥠, 이해",ex:"The wind was too strong to grasp the rope.",exKo:"바람이 너무 세서 밧줄을 꽉 잡을 수 없었다.",syn:["grip","understand"],ant:["release","drop"]},
+{w:"inspire",ipa:"ɪnˈspaɪər",ko:"인-스파이어",pos:"동사",mean:"영감을 주다, 용기를 북돋우다",ex:"The brave rescuers inspire everyone who meets them.",exKo:"용감한 구조대원들은 만나는 사람마다 용기를 준다.",syn:["encourage","motivate"],ant:["discourage"]},
+{w:"magnify",ipa:"ˈmæɡnəfaɪ",ko:"매그-너-파이",pos:"동사",mean:"확대하다, 과장하다",ex:"A lens can magnify a tiny drop of water.",exKo:"렌즈는 작은 물방울을 크게 확대할 수 있다.",syn:["enlarge","exaggerate"],ant:["reduce"]},
+{w:"marine",ipa:"məˈriːn",ko:"머-린",pos:"형용사",mean:"바다의, 해양의",ex:"Marine animals were washed ashore by the waves.",exKo:"파도에 밀려 바다 동물들이 해변으로 떠밀려 왔다.",syn:["sea","oceanic"],ant:["land"]},
+{w:"quake",ipa:"kweɪk",ko:"퀘이크",pos:"동사·명사",mean:"흔들리다, 떨다 / 지진",ex:"The ground began to quake beneath our feet.",exKo:"우리 발밑에서 땅이 흔들리기 시작했다.",syn:["shake","tremble"],ant:["steady"]},
+{w:"troublesome",ipa:"ˈtrʌbəlsəm",ko:"트러-블-섬",pos:"형용사",mean:"성가신, 골치 아픈",ex:"The troublesome storm knocked out the power.",exKo:"성가신 폭풍이 전력을 끊어 버렸다.",syn:["annoying","difficult"],ant:["easy","helpful"]}
+]}
+];
+
+/* Units 13-18 */
+const UNITS_C = [
+{n:13,title:"The United Nations",genre:"Textbook Entry",words:[
+{w:"abstract",ipa:"ˈæbstrækt",ko:"앱-스트랙트",pos:"형용사·명사",mean:"추상적인 / 요약",ex:"Peace is an abstract idea until people act on it.",exKo:"사람들이 행동하기 전까지 평화는 추상적인 생각일 뿐이다.",syn:["theoretical","not concrete"],ant:["concrete","real"]},
+{w:"ally",ipa:"ˈælaɪ",ko:"앨-라이",pos:"명사·동사",mean:"동맹국, 협력자 / 동맹을 맺다",ex:"The two countries became allies after the war.",exKo:"그 두 나라는 전쟁 뒤에 동맹국이 되었다.",syn:["partner","friend"],ant:["enemy"]},
+{w:"appoint",ipa:"əˈpɔɪnt",ko:"어-포인트",pos:"동사",mean:"임명하다, 정하다",ex:"The members appoint a new leader every year.",exKo:"회원들은 해마다 새 지도자를 임명한다.",syn:["name","assign"],ant:["dismiss"]},
+{w:"attentive",ipa:"əˈtentɪv",ko:"어-텐-티브",pos:"형용사",mean:"주의 깊은, 세심한",ex:"The audience was attentive during the speech.",exKo:"연설 동안 청중은 주의 깊게 들었다.",syn:["careful","alert"],ant:["careless","inattentive"]},
+{w:"bonus",ipa:"ˈboʊnəs",ko:"보-너스",pos:"명사",mean:"보너스, 덤, 좋은 점",ex:"Working together was a bonus of the project.",exKo:"함께 일한 것은 그 사업의 덤이었다.",syn:["extra","reward"],ant:["penalty"]},
+{w:"overthrow",ipa:"ˌoʊvərˈθroʊ",ko:"오-버-스로",pos:"동사·명사",mean:"타도하다, 뒤엎다 / 전복",ex:"The people worked to overthrow the cruel ruler.",exKo:"백성들은 잔인한 통치자를 몰아내려 애썼다.",syn:["remove","defeat"],ant:["support","uphold"]},
+{w:"courtesy",ipa:"ˈkɜːrtəsi",ko:"커-터-시",pos:"명사",mean:"예의, 친절",ex:"She greeted every guest with courtesy.",exKo:"그녀는 모든 손님을 예의 바르게 맞았다.",syn:["politeness","kindness"],ant:["rudeness"]},
+{w:"manufacture",ipa:"ˌmænjuˈfæktʃər",ko:"매뉴-팩-처",pos:"동사·명사",mean:"제조하다 / 제조(품)",ex:"The factory will manufacture parts for the planes.",exKo:"그 공장은 비행기 부품을 만들 것이다.",syn:["make","produce"],ant:["destroy"]},
+{w:"mistrust",ipa:"ˌmɪsˈtrʌst",ko:"미스-트러스트",pos:"명사·동사",mean:"불신 / 의심하다",ex:"Years of war left the two sides in mistrust.",exKo:"오랜 전쟁은 양쪽에 불신을 남겼다.",syn:["distrust","doubt"],ant:["trust"]},
+{w:"noticeable",ipa:"ˈnoʊtɪsəbəl",ko:"노-티-서-블",pos:"형용사",mean:"눈에 띄는, 두드러진",ex:"There was a noticeable change in the weather.",exKo:"날씨에 눈에 띄는 변화가 있었다.",syn:["obvious","visible"],ant:["hidden","slight"]},
+{w:"peculiar",ipa:"pɪˈkjuːliər",ko:"피-큘-리어",pos:"형용사",mean:"이상한, 독특한",ex:"Each country has its own peculiar customs.",exKo:"나라마다 저마다 독특한 풍습이 있다.",syn:["strange","unusual"],ant:["ordinary","normal"]},
+{w:"carefree",ipa:"ˈkerfriː",ko:"케어-프리",pos:"형용사",mean:"걱정 없는, 태평한",ex:"The children ran carefree through the field.",exKo:"아이들은 들판을 걱정 없이 뛰어다녔다.",syn:["lighthearted","easygoing"],ant:["worried","anxious"]}
+]},
+{n:14,title:"Love Those Bugs!",genre:"Magazine Article",words:[
+{w:"absolute",ipa:"ˈæbsəluːt",ko:"앱-서-루트",pos:"형용사",mean:"절대적인, 완전한",ex:"The queen bee has absolute control of the hive.",exKo:"여왕벌은 벌집을 완전히 통제한다.",syn:["complete","total"],ant:["partial"]},
+{w:"arena",ipa:"əˈriːnə",ko:"어-리-너",pos:"명사",mean:"경기장, 무대",ex:"The bugs seemed to fight in a tiny arena.",exKo:"벌레들이 작은 경기장에서 싸우는 듯했다.",syn:["stadium","stage"],ant:[]},
+{w:"compliment",ipa:"ˈkɑːmpləmənt",ko:"캄-플러-먼트",pos:"명사·동사",mean:"칭찬 / 칭찬하다",ex:"She gave me a compliment about my drawing.",exKo:"그녀는 내 그림을 칭찬해 주었다.",syn:["praise"],ant:["insult","criticism"]},
+{w:"deliberate",ipa:"dɪˈlɪbərət",ko:"디-리-버-럿",pos:"형용사·동사",mean:"의도적인, 신중한 / 숙고하다",ex:"The ants' march was slow and deliberate.",exKo:"개미들의 행진은 느리고 신중했다.",syn:["intentional","careful"],ant:["accidental","hasty"]},
+{w:"dense",ipa:"dens",ko:"덴스",pos:"형용사",mean:"빽빽한, 밀도가 높은",ex:"A dense crowd of bugs covered the leaf.",exKo:"빽빽한 벌레 떼가 잎을 덮었다.",syn:["thick","packed"],ant:["thin","sparse"]},
+{w:"dominant",ipa:"ˈdɑːmɪnənt",ko:"다-미-넌트",pos:"형용사",mean:"지배적인, 우세한",ex:"The biggest ant is the dominant one in the group.",exKo:"가장 큰 개미가 무리의 우두머리다.",syn:["ruling","strongest"],ant:["weak","subordinate"]},
+{w:"hazardous",ipa:"ˈhæzərdəs",ko:"해-저-더스",pos:"형용사",mean:"위험한",ex:"Pesticides can be hazardous to helpful bugs.",exKo:"농약은 이로운 벌레에게 위험할 수 있다.",syn:["dangerous","risky"],ant:["safe"]},
+{w:"huddle",ipa:"ˈhʌdəl",ko:"허-들",pos:"동사·명사",mean:"떼지어 모이다, 몸을 웅크리다 / 떼",ex:"The beetles huddle together under a stone.",exKo:"딱정벌레들은 돌 밑에 떼지어 모인다.",syn:["crowd","cluster"],ant:["scatter"]},
+{w:"necessity",ipa:"nəˈsesəti",ko:"너-세-서-티",pos:"명사",mean:"필요성, 필수품",ex:"Bees are a necessity for growing many fruits.",exKo:"많은 과일을 기르는 데 꿀벌은 꼭 필요하다.",syn:["need","requirement"],ant:["luxury"]},
+{w:"offend",ipa:"əˈfend",ko:"어-펜드",pos:"동사",mean:"기분을 상하게 하다; 위반하다",ex:"The smoke may offend the bees in the hive.",exKo:"그 연기는 벌집의 꿀벌들을 불쾌하게 할 수 있다.",syn:["upset","insult"],ant:["please"]},
+{w:"regain",ipa:"rɪˈɡeɪn",ko:"리-게인",pos:"동사",mean:"되찾다, 회복하다",ex:"The garden will regain its balance in time.",exKo:"정원은 시간이 지나면 균형을 되찾을 것이다.",syn:["recover","get back"],ant:["lose"]},
+{w:"thorough",ipa:"ˈθɜːroʊ",ko:"써-로",pos:"형용사",mean:"철저한, 완전한",ex:"The scientists made a thorough study of the hive.",exKo:"과학자들은 벌집을 철저히 연구했다.",syn:["complete","careful"],ant:["careless","partial"]}
+]},
+{n:15,title:"The New Puppy",genre:"Realistic Fiction",words:[
+{w:"adopt",ipa:"əˈdɑːpt",ko:"어-답트",pos:"동사",mean:"입양하다, 채택하다",ex:"We decided to adopt a puppy from the shelter.",exKo:"우리는 보호소에서 강아지를 입양하기로 했다.",syn:["take in","choose"],ant:["abandon","reject"]},
+{w:"agile",ipa:"ˈædʒəl",ko:"애-절",pos:"형용사",mean:"날렵한, 민첩한",ex:"The puppy was agile enough to jump the fence.",exKo:"그 강아지는 울타리를 뛰어넘을 만큼 날렵했다.",syn:["nimble","quick"],ant:["clumsy","slow"]},
+{w:"analyze",ipa:"ˈænəlaɪz",ko:"애-너-라이즈",pos:"동사",mean:"분석하다, 자세히 살피다",ex:"The vet will analyze the puppy's blood test.",exKo:"수의사가 강아지의 혈액 검사를 분석할 것이다.",syn:["examine","study"],ant:["ignore"]},
+{w:"assist",ipa:"əˈsɪst",ko:"어-시스트",pos:"동사",mean:"돕다, 거들다",ex:"My sister will assist me with the puppy.",exKo:"누나가 강아지 돌보는 일을 도와줄 것이다.",syn:["help","aid"],ant:["hinder"]},
+{w:"babble",ipa:"ˈbæbəl",ko:"배-블",pos:"동사",mean:"옹알이하다, 재잘거리다",ex:"The baby began to babble at the puppy.",exKo:"아기가 강아지를 보며 옹알이하기 시작했다.",syn:["chatter","prattle"],ant:["be silent"]},
+{w:"captivity",ipa:"kæpˈtɪvəti",ko:"캡-티-버-티",pos:"명사",mean:"사육 상태, 갇혀 있음",ex:"The puppy was born in captivity.",exKo:"그 강아지는 갇힌 곳에서 태어났다.",syn:["imprisonment"],ant:["freedom"]},
+{w:"drab",ipa:"dræb",ko:"드랩",pos:"형용사",mean:"칙칙한, 단조로운",ex:"The shelter was drab, but the puppy was happy.",exKo:"보호소는 칙칙했지만 강아지는 행복했다.",syn:["dull","plain"],ant:["colorful","bright"]},
+{w:"fatal",ipa:"ˈfeɪtl",ko:"페이-틀",pos:"형용사",mean:"치명적인, 죽음에 이르는",ex:"Some foods are fatal to a young puppy.",exKo:"어떤 음식은 어린 강아지에게 치명적이다.",syn:["deadly"],ant:["harmless"]},
+{w:"generosity",ipa:"ˌdʒenəˈrɑːsəti",ko:"제-너-라-서-티",pos:"명사",mean:"관대함, 너그러움",ex:"Her generosity paid for the puppy's shots.",exKo:"그녀의 너그러움 덕분에 강아지 예방접종을 맞혔다.",syn:["kindness","giving"],ant:["selfishness"]},
+{w:"genuine",ipa:"ˈdʒenjuɪn",ko:"제-뉴-인",pos:"형용사",mean:"진짜의, 진심의",ex:"The puppy showed genuine joy when we came home.",exKo:"우리가 집에 오자 강아지는 진심으로 기뻐했다.",syn:["real","sincere"],ant:["fake"]},
+{w:"illegal",ipa:"ɪˈliːɡəl",ko:"일-리-걸",pos:"형용사",mean:"불법의",ex:"It is illegal to leave a puppy in a hot car.",exKo:"강아지를 뜨거운 차에 두는 것은 불법이다.",syn:["unlawful","against the law"],ant:["legal"]},
+{w:"merit",ipa:"ˈmerɪt",ko:"메-리트",pos:"명사·동사",mean:"장점, 가치 / ~할 만하다",ex:"Each puppy has its own merit.",exKo:"강아지마다 저마다 장점이 있다.",syn:["value","worth"],ant:["fault","demerit"]}
+]},
+{n:16,title:"The Last Day of Pompeii",genre:"Historical Nonfiction",words:[
+{w:"adorn",ipa:"əˈdɔːrn",ko:"어-돈",pos:"동사",mean:"장식하다, 꾸미다",ex:"Frescoes adorn the walls of the old house.",exKo:"벽화가 그 오래된 집의 벽을 장식한다.",syn:["decorate","trim"],ant:["strip"]},
+{w:"appropriate",ipa:"əˈproʊpriət",ko:"어-프로-프리-엇",pos:"형용사",mean:"적절한, 알맞은",ex:"It is appropriate to whisper in a museum.",exKo:"박물관에서는 속삭이는 것이 알맞다.",syn:["suitable","proper"],ant:["inappropriate"]},
+{w:"assemble",ipa:"əˈsembəl",ko:"어-셈-블",pos:"동사",mean:"모으다, 모이다; 조립하다",ex:"People began to assemble in the square.",exKo:"사람들이 광장에 모이기 시작했다.",syn:["gather","put together"],ant:["scatter","take apart"]},
+{w:"colossal",ipa:"kəˈlɑːsəl",ko:"커-라-설",pos:"형용사",mean:"거대한, 엄청난",ex:"A colossal cloud of ash rose over the city.",exKo:"거대한 재 구름이 도시 위로 솟아올랐다.",syn:["huge","enormous"],ant:["tiny","small"]},
+{w:"effective",ipa:"ɪˈfektɪv",ko:"이-펙-티브",pos:"형용사",mean:"효과적인, 효력 있는",ex:"The warning was not effective enough to save everyone.",exKo:"그 경고는 모두를 구하기에 충분히 효과적이지 못했다.",syn:["useful","powerful"],ant:["useless","ineffective"]},
+{w:"frail",ipa:"freɪl",ko:"프레일",pos:"형용사",mean:"허약한, 여린",ex:"The frail old man needed help to walk.",exKo:"허약한 노인은 걷는 데 도움이 필요했다.",syn:["weak","delicate"],ant:["strong","sturdy"]},
+{w:"hostage",ipa:"ˈhɑːstɪdʒ",ko:"하-스티지",pos:"명사",mean:"인질",ex:"The sailors were held hostage by pirates.",exKo:"선원들은 해적에게 인질로 잡혀 있었다.",syn:["prisoner","captive"],ant:[]},
+{w:"landslide",ipa:"ˈlændslaɪd",ko:"랜드-슬라이드",pos:"명사",mean:"산사태; 압도적인 승리",ex:"A landslide buried the road below the hill.",exKo:"산사태가 언덕 아래 길을 덮었다.",syn:["rockfall","mudslide"],ant:[]},
+{w:"rampage",ipa:"ˈræmpeɪdʒ",ko:"램-페이지",pos:"명사·동사",mean:"난동 / 날뛰다",ex:"The frightened elephants went on a rampage.",exKo:"놀란 코끼리들이 난동을 부렸다.",syn:["riot","wild run"],ant:["calm"]},
+{w:"scamper",ipa:"ˈskæmpər",ko:"스캠-퍼",pos:"동사",mean:"급히 달아나다, 종종걸음치다",ex:"The children scampered away from the ash.",exKo:"아이들이 재를 피해 급히 달아났다.",syn:["scurry","dash"],ant:["crawl","stroll"]},
+{w:"symptom",ipa:"ˈsɪmptəm",ko:"심프-텀",pos:"명사",mean:"증상, 징후",ex:"A strange smell was the first symptom of the fire.",exKo:"이상한 냄새가 화재의 첫 징후였다.",syn:["sign","warning"],ant:[]},
+{w:"warrant",ipa:"ˈwɔːrənt",ko:"워-런트",pos:"명사·동사",mean:"영장 / ~할 근거가 되다",ex:"The old letters warrant a careful look.",exKo:"그 오래된 편지들은 꼼꼼히 살펴볼 만하다.",syn:["permit","justify"],ant:["forbid"]}
+]},
+{n:17,title:"Odysseus and the Trojan Horse",genre:"Greek Myth",words:[
+{w:"approximate",ipa:"əˈprɑːksɪmət",ko:"어-프락-서-멋",pos:"형용사·동사",mean:"대략의 / 대략 ~이다",ex:"Give me an approximate number of soldiers.",exKo:"병사 수를 대략 알려 주세요.",syn:["rough","estimated"],ant:["exact"]},
+{w:"construct",ipa:"kənˈstrʌkt",ko:"컨-스트럭트",pos:"동사",mean:"건설하다, 만들다",ex:"The Greeks construct a giant wooden horse.",exKo:"그리스인들은 거대한 나무 말을 만든다.",syn:["build","make"],ant:["destroy","tear down"]},
+{w:"crude",ipa:"kruːd",ko:"크루드",pos:"형용사",mean:"조잡한, 거친, 다듬지 않은",ex:"They built a crude ladder out of sticks.",exKo:"그들은 나뭇가지로 조잡한 사다리를 만들었다.",syn:["rough","unrefined"],ant:["refined","polished"]},
+{w:"decline",ipa:"dɪˈklaɪn",ko:"디-클라인",pos:"동사·명사",mean:"거절하다; 줄어들다 / 감소",ex:"She had to decline the invitation.",exKo:"그녀는 초대를 거절해야 했다.",syn:["refuse","decrease"],ant:["accept","increase"]},
+{w:"distinct",ipa:"dɪˈstɪŋkt",ko:"디-스팅트",pos:"형용사",mean:"뚜렷한, 별개의",ex:"There was a distinct sound of footsteps inside.",exKo:"안에서 뚜렷한 발소리가 들렸다.",syn:["clear","separate"],ant:["unclear","vague"]},
+{w:"evident",ipa:"ˈevɪdənt",ko:"에-비-던트",pos:"형용사",mean:"분명한, 명백한",ex:"It was evident that the horse was a trick.",exKo:"그 말이 속임수라는 것이 분명했다.",syn:["obvious","clear"],ant:["unclear","hidden"]},
+{w:"impulse",ipa:"ˈɪmpʌls",ko:"임-펄스",pos:"명사",mean:"충동, 갑작스러운 욕구",ex:"On impulse, the soldiers dragged the horse inside.",exKo:"병사들은 충동적으로 그 말을 성 안으로 끌어들였다.",syn:["urge","sudden wish"],ant:["plan","reason"]},
+{w:"interpret",ipa:"ɪnˈtɜːrprɪt",ko:"인-터-프리트",pos:"동사",mean:"해석하다, 통역하다",ex:"People may interpret a warning in different ways.",exKo:"사람들은 경고를 저마다 다르게 해석할 수 있다.",syn:["explain","translate"],ant:["misunderstand"]},
+{w:"orient",ipa:"ˈɔːrient",ko:"오-리-엔트",pos:"동사",mean:"방향을 잡게 하다, 적응시키다",ex:"The map helped them orient themselves at sea.",exKo:"그 지도 덕분에 그들은 바다에서 방향을 잡을 수 있었다.",syn:["get one's bearings","guide"],ant:["confuse"]},
+{w:"sector",ipa:"ˈsektər",ko:"섹-터",pos:"명사",mean:"구역, 부분, 부문",ex:"Each sector of the city had its own gate.",exKo:"도시의 구역마다 저마다 성문이 있었다.",syn:["area","district"],ant:["whole"]},
+{w:"submit",ipa:"səbˈmɪt",ko:"섭-밋",pos:"동사",mean:"제출하다, 굴복하다",ex:"The city would rather submit than fight.",exKo:"그 도시는 싸우기보다 항복하는 쪽을 택했다.",syn:["hand in","give in"],ant:["resist","withdraw"]},
+{w:"zest",ipa:"zest",ko:"제스트",pos:"명사",mean:"열정, 큰 즐거움; 껍질",ex:"The soldiers entered the city with zest.",exKo:"병사들은 신이 나서 성 안으로 들어갔다.",syn:["enthusiasm","eagerness"],ant:["boredom","apathy"]}
+]},
+{n:18,title:"Eleanor Roosevelt (1884-1962)",genre:"Biography",words:[
+{w:"abide",ipa:"əˈbaɪd",ko:"어-바이드",pos:"동사",mean:"견디다, 참다; 머무르다",ex:"I cannot abide cruelty to any living thing.",exKo:"나는 어떤 생명체에 대한 잔인함도 견딜 수 없다.",syn:["bear","tolerate"],ant:["reject"]},
+{w:"contrast",ipa:"ˈkɑːntræst",ko:"칸-트래스 트",pos:"명사·동사",mean:"대조, 차이 / 대조하다",ex:"There was a sharp contrast between the two sisters.",exKo:"두 자매 사이에는 뚜렷한 대조가 있었다.",syn:["difference","opposite"],ant:["similarity"]},
+{w:"depress",ipa:"dɪˈpres",ko:"디-프레스",pos:"동사",mean:"우울하게 하다; 침체시키다",ex:"The gray weather can depress even a cheerful person.",exKo:"잿빛 날씨는 쾌활한 사람도 우울하게 만들 수 있다.",syn:["sadden","discourage"],ant:["cheer up"]},
+{w:"dismal",ipa:"ˈdɪzməl",ko:"디즈-멀",pos:"형용사",mean:"우울한, 음침한",ex:"The empty house looked dismal in the rain.",exKo:"빈집은 비 속에서 음침해 보였다.",syn:["gloomy","dreary"],ant:["cheerful","bright"]},
+{w:"dispose",ipa:"dɪˈspoʊz",ko:"디스-포즈",pos:"동사",mean:"처리하다, 배치하다",ex:"Please dispose of the trash properly.",exKo:"쓰레기를 제대로 처리해 주세요.",syn:["get rid of","arrange"],ant:["keep"]},
+{w:"exaggerate",ipa:"ɪɡˈzædʒəreɪt",ko:"익-재-저-레이트",pos:"동사",mean:"과장하다",ex:"Do not exaggerate how hard the test was.",exKo:"시험이 얼마나 어려웠는지 과장하지 마라.",syn:["overstate","stretch the truth"],ant:["understate"]},
+{w:"indifferent",ipa:"ɪnˈdɪfərənt",ko:"인-디-퍼-런트",pos:"형용사",mean:"무관심한, 냉담한",ex:"He was indifferent to the praise he received.",exKo:"그는 받은 칭찬에 무관심했다.",syn:["unconcerned","uncaring"],ant:["interested","caring"]},
+{w:"jubilant",ipa:"ˈdʒuːbɪlənt",ko:"주-버-런트",pos:"형용사",mean:"환희에 찬, 기뻐하는",ex:"The crowd was jubilant when peace was declared.",exKo:"평화가 선언되자 사람들은 환희에 찼다.",syn:["joyful","thrilled"],ant:["sad","gloomy"]},
+{w:"manual",ipa:"ˈmænjuəl",ko:"매뉴-얼",pos:"형용사·명사",mean:"손으로 하는 / 안내서, 설명서",ex:"She learned to use the machine from its manual.",exKo:"그녀는 설명서를 보고 그 기계 사용법을 익혔다.",syn:["handbook","hand-operated"],ant:["automatic"]},
+{w:"originate",ipa:"əˈrɪdʒəneɪt",ko:"어-리-저-네이트",pos:"동사",mean:"시작되다, 생겨나다; 창시하다",ex:"The idea originated with a young teacher.",exKo:"그 생각은 한 젊은 교사에게서 시작되었다.",syn:["begin","create"],ant:["end","finish"]},
+{w:"recognition",ipa:"ˌrekəɡˈnɪʃən",ko:"레-커그-니-션",pos:"명사",mean:"인정, 알아봄",ex:"She finally received recognition for her work.",exKo:"그녀는 마침내 자기 일에 대한 인정을 받았다.",syn:["credit","notice"],ant:["neglect"]},
+{w:"tribute",ipa:"ˈtrɪbjuːt",ko:"트리-뷰트",pos:"명사",mean:"찬사, 경의; 공물",ex:"The statue is a tribute to her courage.",exKo:"그 동상은 그녀의 용기에 바치는 헌사다.",syn:["honor","praise"],ant:["insult"]}
+]}
+];
+
+/* ===== pure game logic (no DOM) ===== */
+var UNITS = UNITS_A.concat(UNITS_B, UNITS_C).sort(function(a,b){ return a.n-b.n; });
+
+function flatWords(){
+  const out=[];
+  UNITS.forEach(function(u){ u.words.forEach(function(w){ out.push(Object.assign({},w,{unit:u.n, unitTitle:u.title})); }); });
+  return out;
+}
+var ALL_WORDS = flatWords();
+
+function hashStr(s){ var h=2166136261; s=String(s); for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function rngFrom(seedStr){
+  var a=hashStr(seedStr);
+  return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+}
+function shuffle(arr, rnd){
+  var a=arr.slice(), r=rnd||Math.random;
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g,' ').trim(); }
+function todaySeed(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+
+function blankSentence(sentence, word){
+  var w=String(word).toLowerCase();
+  var clean=sentence.replace(/[.,!?;:"'()]/g,' ').split(/\s+/);
+  for(var i=0;i<clean.length;i++){
+    var tok=clean[i].toLowerCase();
+    if(!tok) continue;
+    if(tok===w){ return sentence.replace(new RegExp('\\b'+word+'\\b','i'),'＿＿＿'); }
+  }
+  for(var j=0;j<clean.length;j++){
+    var t2=clean[j].toLowerCase();
+    if(t2.length>2 && (t2.indexOf(w)===0 || w.indexOf(t2)===0) && t2[0]===w[0]){
+      return sentence.replace(new RegExp('\\b'+clean[j]+'\\b','i'),'＿＿＿');
+    }
+  }
+  return sentence.replace(clean[0],'＿＿＿');
+}
+
+function meaningOptions(word, pool, rnd){
+  var correct=word.mean, seen={}; seen[norm(correct)]=1;
+  var out=[correct];
+  var others=shuffle(pool.filter(function(x){return x.w!==word.w;}),rnd);
+  for(var i=0;i<others.length && out.length<4;i++){
+    var m=others[i].mean, k=norm(m);
+    if(seen[k]) continue;
+    if(k.indexOf(norm(correct))>=0 || norm(correct).indexOf(k)>=0) continue;
+    seen[k]=1; out.push(m);
+  }
+  return out;
+}
+
+function relationOptions(word, kind, pool, rnd){
+  var rel = kind==='ant' ? (word.ant||[]) : (word.syn||[]);
+  var opp = kind==='ant' ? (word.syn||[]) : (word.ant||[]);
+  var correct = rel[Math.floor(rnd()*rel.length)];
+  var used={}; used[norm(correct)]=1; used[norm(word.w)]=1;
+  (word.syn||[]).forEach(function(s){used[norm(s)]=1;});
+  (word.ant||[]).forEach(function(s){used[norm(s)]=1;});
+  var out=[correct];
+  for(var i=0;i<opp.length && out.length<2;i++){
+    if(used[norm(opp[i])]) continue;
+    used[norm(opp[i])]=1; out.push(opp[i]);
+  }
+  var others=shuffle(pool.filter(function(x){return x.w!==word.w;}),rnd);
+  for(var j=0;j<others.length && out.length<4;j++){
+    var cand=others[j].w;
+    if(used[norm(cand)]) continue;
+    used[norm(cand)]=1; out.push(cand);
+  }
+  for(var k=0;k<others.length && out.length<4;k++){
+    var s2=(others[k].syn||[])[0];
+    if(s2 && !used[norm(s2)]){ used[norm(s2)]=1; out.push(s2); }
+  }
+  return out;
+}
+
+function wordOptions(word, pool, rnd){
+  var out=[word.w], used={}; used[norm(word.w)]=1;
+  var samePos=pool.filter(function(x){return x.w!==word.w && x.pos===word.pos;});
+  var rest=pool.filter(function(x){return x.w!==word.w && x.pos!==word.pos;});
+  var list=shuffle(samePos,rnd).concat(shuffle(rest,rnd));
+  for(var i=0;i<list.length && out.length<4;i++){
+    var cand=list[i].w, k=norm(cand);
+    if(used[k]) continue;
+    used[k]=1; out.push(cand);
+  }
+  return out;
+}
+
+function makeQuestion(word, type, pool, rnd){
+  if(type==='ant' && !(word.ant||[]).length) type='syn';
+  if(type==='syn' && !(word.syn||[]).length) type='listen';
+  if(type==='cloze' && !word.ex) type='listen';
+  var opts, correct, sentence='';
+  if(type==='listen'){ opts=meaningOptions(word,pool,rnd); correct=word.mean; }
+  else if(type==='syn'||type==='ant'){ opts=relationOptions(word,type,pool,rnd); correct=opts[0]; }
+  else { sentence=blankSentence(word.ex, word.w); opts=wordOptions(word,pool,rnd); correct=word.w; }
+  var picked=shuffle(opts,rnd);
+  var options=picked.map(function(t){ return {t:t, ok:norm(t)===norm(correct)}; });
+  if(options.filter(function(o){return o.ok;}).length!==1){
+    options=picked.map(function(t,i){ return {t:t, ok:i===picked.indexOf(correct)}; });
+  }
+  return {word:word, type:type, sentence:sentence, options:options};
+}
+
+function buildRound(opts){
+  opts=opts||{};
+  var mode=opts.mode||'listen', scope=opts.scope||'all', unitN=opts.unitN, wrongMap=opts.wrongMap||{};
+  var rnd=rngFrom(opts.seed!=null?opts.seed:Math.random());
+  var pool, picked=[];
+  if(scope==='unit'){
+    var u=null;
+    for(var i=0;i<UNITS.length;i++){ if(UNITS[i].n===unitN) u=UNITS[i]; }
+    pool=u.words.map(function(w){ return Object.assign({},w,{unit:u.n, unitTitle:u.title}); });
+  } else { pool=ALL_WORDS.slice(); }
+
+  if(mode==='clinic'){
+    var list=pool.filter(function(w){ return (wrongMap[w.w]||0)>0; });
+    var src=list.length?list:pool;
+    picked=shuffle(src,rnd).slice(0, Math.min(opts.count||12, Math.max(6, Math.min(12, src.length))));
+  } else if(mode==='random'){
+    picked=shuffle(pool,rnd).slice(0, opts.count||15);
+  } else if(scope==='unit'){
+    picked=shuffle(pool,rnd).slice(0,12);
+  } else {
+    picked=shuffle(pool,rnd).slice(0, opts.count||20);
+  }
+
+  var types=[];
+  for(var k=0;k<picked.length;k++){
+    var t;
+    if(mode==='mix') t=['listen','syn','cloze'][k%3];
+    else if(mode==='clinic') t=['listen','cloze','syn','ant'][k%4];
+    else if(mode==='syn') t=(k%2===0)?'syn':'ant';
+    else if(mode==='ant') t='ant';
+    else t=mode;
+    types.push(t);
+  }
+  var qs=[];
+  for(var q=0;q<picked.length;q++){ qs.push(makeQuestion(picked[q], types[q], pool, rnd)); }
+  return qs;
+}
+
+/* ===== 발음 스튜디오 app ===== */
+var PREFS_KEY='vg_prefs', STATS_KEY='vg_stats', UNITS_KEY='vg_units', WRONG_KEY='vg_wrong', MASTER_KEY='vg_mastered';
+var MASTER_AT=3;
+
+function loadJSON(key,def){ try{ var v=localStorage.getItem(key); return v?JSON.parse(v):def; }catch(e){ return def; } }
+function saveJSON(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){} }
+
+var prefs=Object.assign({auto:true,slow:false,hideWord:false},loadJSON(PREFS_KEY,{}));
+var stats=Object.assign({stars:0,bestCombo:0,plays:0,answered:0,correct:0},loadJSON(STATS_KEY,{}));
+var unitStats=loadJSON(UNITS_KEY,{});
+var wrongMap=loadJSON(WRONG_KEY,{});
+var masterMap=loadJSON(MASTER_KEY,{});
+
+var MODES={
+  listen:{icon:'🎧',name:'듣고 뜻 맞추기',desc:'발음을 듣고 뜻을 골라요'},
+  syn:{icon:'🔁',name:'유의어·반의어',desc:'비슷한 말과 반대말을 익혀요'},
+  cloze:{icon:'✏️',name:'빈칸 문장 완성',desc:'문장 속 빈칸을 채워요'},
+  mix:{icon:'🏆',name:'종합 도전',desc:'세 가지가 섞여 나와요'}
+};
+
+var S={screen:'home',unitN:null,mode:null,scope:'unit',queue:[],idx:0,answered:null,correct:0,stars:0,
+  combo:0,maxCombo:0,wrongThisRound:[],cardIdx:0,hint:false,acc:0,lastStart:null};
+
+/* ---------- speech ---------- */
+var Speech=(function(){
+  var supported=(typeof window!=='undefined')&&('speechSynthesis' in window)&&(typeof SpeechSynthesisUtterance!=='undefined');
+  var voices=[],voice=null;
+  function pick(){
+    var en=voices.filter(function(v){return /^en[-_]?us/i.test(v.lang)||/^en[-_]US/i.test(v.lang);});
+    var pref=['Samantha','Google US English','Microsoft Aria','Microsoft Jenny','Microsoft Ava','Allison','Ava','Alex','Karen'];
+    for(var i=0;i<pref.length;i++){ for(var j=0;j<en.length;j++){ if(en[j].name.indexOf(pref[i])>=0) return en[j]; } }
+    if(en.length) return en[0];
+    for(var k=0;k<voices.length;k++){ if(/^en/i.test(voices[k].lang)) return voices[k]; }
+    return null;
+  }
+  function refresh(){ try{ voices=window.speechSynthesis.getVoices()||[]; voice=pick(); }catch(e){} }
+  if(supported){ refresh(); try{ window.speechSynthesis.addEventListener('voiceschanged',refresh); }catch(e){ try{ window.speechSynthesis.onvoiceschanged=refresh; }catch(e2){} } }
+  return {
+    ok:supported,
+    speak:function(text,opts){
+      opts=opts||{};
+      if(!supported){ if(opts.onfail) opts.onfail(); return false; }
+      try{
+        window.speechSynthesis.cancel();
+        if(!voice) refresh();
+        var u=new SpeechSynthesisUtterance(String(text));
+        u.lang='en-US';
+        if(voice) u.voice=voice;
+        u.rate=opts.rate||0.9; u.pitch=1; u.volume=1;
+        if(opts.onstart) u.onstart=opts.onstart;
+        if(opts.onend) u.onend=opts.onend;
+        u.onerror=function(){ if(opts.onend) opts.onend(); };
+        window.speechSynthesis.speak(u);
+        return true;
+      }catch(e){ if(opts.onfail) opts.onfail(); return false; }
+    },
+    stop:function(){ if(supported){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
+  };
+})();
+
+/* ---------- sound effects ---------- */
+var actx=null;
+function sfx(kind){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    if(!actx) actx=new AC();
+    if(actx.state==='suspended'){ actx.resume(); }
+    var t=actx.currentTime;
+    function tone(freq,start,dur,type,gain){
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type=type; o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,t+start);
+      g.gain.exponentialRampToValueAtTime(gain,t+start+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+start+dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t+start); o.stop(t+start+dur+0.03);
+    }
+    if(kind==='ok'){ tone(660,0,0.12,'triangle',0.08); tone(880,0.1,0.16,'triangle',0.08); }
+    else if(kind==='no'){ tone(220,0,0.16,'sine',0.05); tone(165,0.12,0.22,'sine',0.05); }
+    else if(kind==='pop'){ tone(990,0,0.08,'sine',0.06); }
+  }catch(e){}
+}
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function byWord(w){ for(var i=0;i<ALL_WORDS.length;i++){ if(ALL_WORDS[i].w===w) return ALL_WORDS[i]; } return null; }
+function mastered(w){ return (masterMap[w]||0)>=MASTER_AT; }
+function totalMastered(){ var n=0; for(var k in masterMap){ if(masterMap[k]>=MASTER_AT) n++; } return n; }
+function wrongN(){ var n=0; for(var k in wrongMap){ if(wrongMap[k]>0) n++; } return n; }
+function unitMeta(n){ var u=null; for(var i=0;i<UNITS.length;i++){ if(UNITS[i].n===n) u=UNITS[i]; } return u; }
+function group(n){ return Math.ceil(n/6); }
+function pad2(n){ return (n<10?'0':'')+n; }
+
+var app=document.getElementById('app');
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById('toast');
+  if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t); }
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },2600);
+}
+function combo(msg){
+  var c=document.getElementById('combo');
+  if(!c){ c=document.createElement('div'); c.id='combo'; c.className='combo'; document.body.appendChild(c); }
+  c.textContent=msg; c.classList.add('show');
+  setTimeout(function(){ c.classList.remove('show'); },1500);
+}
+
+function speakText(text,rate,btn){
+  if(!Speech.ok){ toast('이 화면에서는 소리가 나지 않아요. 크롬에서 열면 발음이 들려요.'); return; }
+  Speech.speak(text,{
+    rate:rate,
+    onstart:function(){ if(btn) btn.classList.add('speaking'); },
+    onend:function(){ if(btn) btn.classList.remove('speaking'); },
+    onfail:function(){ if(btn) btn.classList.remove('speaking'); }
+  });
+}
+function speakWordObj(w,kind,btn){
+  if(!w) return;
+  var rate=kind==='slow'?0.65:(prefs.slow?0.65:0.9);
+  var text=kind==='ex'?(w.ex||w.w):w.w;
+  speakText(text,rate,btn);
+}
+
+/* ---------- navigation ---------- */
+function go(screen){
+  Speech.stop();
+  S.screen=screen;
+  render(true);
+}
+function render(scroll){
+  app.innerHTML=route();
+  if(scroll!==false) window.scrollTo(0,0);
+  afterPaint();
+}
+function route(){
+  if(S.screen==='unit') return screenUnit(S.unitN);
+  if(S.screen==='allmodes') return screenAllModes();
+  if(S.screen==='cards') return screenCards();
+  if(S.screen==='quiz') return screenQuiz();
+  if(S.screen==='result') return screenResult();
+  return screenHome();
+}
+
+/* ---------- home ---------- */
+function prefPill(key,label){
+  return '<button class="pill '+(prefs[key]?'on':'')+'" data-act="pref" data-key="'+key+'">'+
+    '<span class="sw"></span><span>'+label+'</span></button>';
+}
+function screenHome(){
+  var um=totalMastered(), wn=wrongN();
+  var rate=stats.answered?Math.round(stats.correct/stats.answered*100):0;
+  var tiles='';
+  for(var i=0;i<UNITS.length;i++){
+    var u=UNITS[i], us=unitStats[u.n]||{best:0};
+    var m=0, dots='';
+    for(var j=0;j<u.words.length;j++){ var on=mastered(u.words[j].w); if(on) m++; dots+='<i class="'+(on?'on':'')+'"></i>'; }
+    tiles+='<button class="utile g'+group(u.n)+'" data-act="unit" data-n="'+u.n+'">'+
+      '<span class="un">'+u.n+'</span>'+
+      '<span class="utt">'+esc(u.title)+'</span>'+
+      '<span class="udots">'+dots+'</span>'+
+      '<span class="umeta">최고 '+(us.best||0)+'/12</span></button>';
+  }
+  return '<div class="wrap">'+
+    '<header class="topbar">'+
+      '<div class="brand"><span class="dot"></span>VOCAB STUDIO</div>'+
+      '<div class="stats"><span class="stat">⭐ <b>'+stats.stars+'</b></span><span class="stat">🔥 <b>'+stats.bestCombo+'</b></span></div>'+
+    '</header>'+
+    '<section class="hero">'+
+      '<h1>민서의 영어 단어<br>발음 스튜디오</h1>'+
+      '<p class="sub">듣고, 따라 말하고, 뜻을 맞혀 봐요.</p>'+
+      '<div class="masterline">마스터한 단어 <b>'+um+'</b> / 216 &nbsp;·&nbsp; 오답 <b>'+wn+'</b></div>'+
+    '</section>'+
+    '<section class="prefs">'+prefPill('auto','🔊 자동 읽기')+prefPill('slow','🐢 천천히')+prefPill('hideWord','🙈 단어 숨기기')+'</section>'+
+    '<section class="quick">'+
+      '<button class="qbtn q1" data-act="start" data-mode="random" data-scope="all"><span class="qi">🎲</span><span><b>오늘의 랜덤 15</b><small>전체 단어에서 골고루</small></span></button>'+
+      '<button class="qbtn q2" data-act="start" data-mode="clinic" data-scope="all"><span class="qi">🩺</span><span><b>오답 클리닉</b><small>'+(wn?wn+'개 단어가 기다려요':'아직 오답이 없어요')+'</small></span></button>'+
+      '<button class="qbtn q3" data-act="allmodes"><span class="qi">🏆</span><span><b>전체 도전</b><small>216단어에서 20문제</small></span></button>'+
+    '</section>'+
+    '<h2 class="sec">UNIT 1 – 18</h2>'+
+    '<div class="ugrid">'+tiles+'</div>'+
+    '<p class="note">'+(Speech.ok?'🔊 발음은 미국식(en-US) 음성으로 들려줘요.':'소리가 안 들리면 크롬(Chrome)에서 열어 주세요.')+
+      (stats.answered?'<br>지금까지 '+stats.answered+'문제 · 정답률 '+rate+'%':'')+'</p>'+
+  '</div>';
+}
+
+/* ---------- unit ---------- */
+function screenUnit(n){
+  var u=unitMeta(n); if(!u){ S.screen='home'; return screenHome(); }
+  var m=0; for(var i=0;i<u.words.length;i++){ if(mastered(u.words[i].w)) m++; }
+  var cards='';
+  for(var j=0;j<u.words.length;j++){
+    cards+='<button class="chip" style="cursor:pointer" data-act="card-at" data-i="'+j+'">'+u.words[j].w+'</button>';
+  }
+  var modes='';
+  for(var key in MODES){
+    modes+='<button class="mbtn" data-act="start" data-mode="'+key+'" data-scope="unit" data-n="'+n+'">'+
+      '<span class="mi">'+MODES[key].icon+'</span><span><b>'+MODES[key].name+'</b><small>'+MODES[key].desc+'</small></span></button>';
+  }
+  return '<div class="wrap">'+
+    '<header class="bar"><button class="iconbtn" data-act="home">←</button><div class="bartitle">UNIT '+n+'</div><div class="barbonus">최고 '+(unitStats[n]?unitStats[n].best||0:0)+'/12</div></header>'+
+    '<section class="uhead g'+group(n)+'">'+
+      '<div class="genre">'+esc(u.genre)+'</div>'+
+      '<h1>'+esc(u.title)+'</h1>'+
+      '<p>12단어 · 마스터 '+m+'/12</p>'+
+    '</section>'+
+    '<button class="bigbtn" data-act="cards" data-n="'+n+'">📇 단어 카드 12장 보기</button>'+
+    '<div class="modes">'+modes+'</div>'+
+    '<h2 class="sec" style="margin-top:20px">이 Unit 단어</h2>'+
+    '<div class="chips">'+cards+'</div>'+
+    '<p class="note">단어를 누르면 카드로 바로 열려요.</p>'+
+  '</div>';
+}
+
+function screenAllModes(){
+  var modes='';
+  for(var key in MODES){
+    modes+='<button class="mbtn" data-act="start" data-mode="'+key+'" data-scope="all"><span class="mi">'+MODES[key].icon+'</span>'+
+      '<span><b>'+MODES[key].name+'</b><small>'+MODES[key].desc+' · 20문제</small></span></button>';
+  }
+  return '<div class="wrap">'+
+    '<header class="bar"><button class="iconbtn" data-act="home">←</button><div class="bartitle">전체 도전</div><div class="barbonus"></div></header>'+
+    '<section class="uhead"><div class="genre">All Units</div><h1>216단어 전체에서<br>20문제 뽑아요</h1><p>어떤 방식으로 풀어 볼까요?</p></section>'+
+    '<div class="modes">'+modes+'</div>'+
+  '</div>';
+}
+
+/* ---------- cards ---------- */
+function screenCards(){
+  var u=unitMeta(S.unitN); if(!u){ S.screen='home'; return screenHome(); }
+  var i=Math.max(0,Math.min(u.words.length-1,S.cardIdx));
+  S.cardIdx=i;
+  var w=u.words[i];
+  var chips='';
+  if(w.syn&&w.syn.length) chips+='<span class="chip syn">비슷한 말 '+w.syn.map(esc).join(', ')+'</span>';
+  if(w.ant&&w.ant.length) chips+='<span class="chip ant">반대말 '+w.ant.map(esc).join(', ')+'</span>';
+  var sos=Speech.ok?'':'<div class="sos">이 화면은 소리를 지원하지 않아요. 크롬(Chrome)에서 열면 발음이 들려요.</div>';
+  return '<div class="wrap">'+
+    '<header class="bar"><button class="iconbtn" data-act="unit" data-n="'+u.n+'">←</button><div class="bartitle">단어 카드</div><div class="barbonus">'+pad2(i+1)+'/'+pad2(u.words.length)+'</div></header>'+
+    '<div class="cwrap"><div class="card">'+
+      '<div class="ctop"><span>UNIT '+u.n+' · '+esc(u.genre)+'</span><span class="mstar">'+(mastered(w.w)?'★ 마스터':(masterMap[w.w]?(masterMap[w.w]+'/'+MASTER_AT):''))+'</span></div>'+
+      '<div class="cword">'+esc(w.w)+'</div>'+
+      '<div class="cipa">/'+esc(w.ipa)+'/</div>'+
+      '<div class="cko">'+esc(w.ko)+'</div>'+
+      '<div class="speakrow">'+
+        '<button class="spk" id="cardspk" data-act="speak" data-word="'+esc(w.w)+'" data-say="w" aria-label="단어 듣기">🔊</button>'+
+        '<button class="spk small" data-act="speak" data-word="'+esc(w.w)+'" data-say="slow">🐢 천천히</button>'+
+        '<button class="spk small" data-act="speak" data-word="'+esc(w.w)+'" data-say="ex">예문 🔊</button>'+
+      '</div>'+
+      '<div><span class="cpos">'+esc(w.pos)+'</span></div>'+
+      '<div class="cmean">'+esc(w.mean)+'</div>'+
+      '<div class="cex">'+esc(w.ex)+'</div>'+
+      '<div class="cexko">'+esc(w.exKo)+'</div>'+
+      '<div class="chips">'+chips+'</div>'+
+      sos+
+    '</div></div>'+
+    '<div class="cnav">'+
+      '<button class="navbtn" data-act="card-prev" '+(i===0?'disabled':'')+'>← 이전</button>'+
+      '<span class="cncount">'+(i+1)+' / '+u.words.length+'</span>'+
+      '<button class="navbtn" data-act="card-next" '+(i===u.words.length-1?'disabled':'')+'>다음 →</button>'+
+    '</div>'+
+    '<p class="note">카드를 좌우로 밀어도 넘어가요.</p>'+
+  '</div>';
+}
+
+/* ---------- quiz ---------- */
+function startQuiz(o){
+  S.lastStart={mode:o.mode,scope:o.scope,unitN:o.unitN||null};
+  S.scope=o.scope; S.unitN=o.unitN||null; S.mode=o.mode;
+  S.queue=buildRound({mode:o.mode,scope:o.scope,unitN:o.unitN,count:o.count,wrongMap:wrongMap,seed:o.seed});
+  if(!S.queue.length){ toast('문제를 만들 수 없어요.'); return; }
+  S.idx=0; S.answered=null; S.correct=0; S.stars=0; S.combo=0; S.maxCombo=0; S.wrongThisRound=[];
+  S.screen='quiz';
+  Speech.stop();
+  render(true);
+  maybeSpeak();
+}
+
+function quizTypeLabel(q){
+  if(q.type==='listen') return '🎧 듣고 뜻 맞추기';
+  if(q.type==='syn') return '🔁 뜻이 비슷한 말';
+  if(q.type==='ant') return '↔️ 뜻이 반대인 말';
+  return '✏️ 빈칸 문장 완성';
+}
+function quizAsk(q){
+  if(q.type==='listen') return prefs.hideWord?'소리만 듣고 뜻을 골라요':'이 단어의 뜻을 골라요';
+  if(q.type==='syn') return '이 단어와 뜻이 비슷한 말은?';
+  if(q.type==='ant') return '이 단어와 뜻이 반대인 말은?';
+  return '빈칸에 알맞은 단어를 골라요';
+}
+
+function screenQuiz(){
+  var q=S.queue[S.idx];
+  if(!q){ S.screen='home'; return screenHome(); }
+  var answered=S.answered!==null;
+  var pct=Math.round(((S.idx+(answered?1:0))/S.queue.length)*100);
+  var w=q.word;
+  var head='';
+  if(q.type==='listen'){
+    var hide=prefs.hideWord&&!answered;
+    head='<div class="qcard listen">'+
+      '<span class="qtype">'+quizTypeLabel(q)+'</span>'+
+      '<button class="speaker" id="bigspk" data-act="speak" data-word="'+esc(w.w)+'" data-say="w" aria-label="단어 듣기"><span class="rings"></span>🔊</button>'+
+      '<div class="qword'+(hide?' hid':'')+'">'+(hide?'• • • • • •':esc(w.w))+'</div>'+
+      '<div class="qipa'+(hide?' off':'')+'">/'+esc(w.ipa)+'/ <span class="qko">'+esc(w.ko)+'</span></div>'+
+      '<div class="qask">'+quizAsk(q)+'</div>'+
+      '<div style="margin-top:10px"><button class="mini '+(prefs.hideWord?'on':'')+'" data-act="pref" data-key="hideWord">🙈 소리만 듣기</button></div>'+
+      '</div>';
+  } else if(q.type==='syn'||q.type==='ant'){
+    head='<div class="qcard syn">'+
+      '<span class="qtype">'+quizTypeLabel(q)+'</span>'+
+      '<div class="qword">'+esc(w.w)+'</div>'+
+      '<div class="qipa">/'+esc(w.ipa)+'/ <span class="qko">'+esc(w.ko)+'</span></div>'+
+      '<div class="qask">'+quizAsk(q)+'</div>'+
+      '<div style="margin-top:10px"><button class="mini" data-act="speak" data-word="'+esc(w.w)+'" data-say="w">🔊 발음 듣기</button></div>'+
+      '</div>';
+  } else {
+    var sent=esc(q.sentence).replace(/＿＿＿/g,'<span class="blank">＿＿＿</span>');
+    head='<div class="qcard cloze">'+
+      '<span class="qtype">'+quizTypeLabel(q)+'</span>'+
+      '<div class="qsent">'+sent+'</div>'+
+      '<div class="qask">'+quizAsk(q)+'</div>'+
+      '<button class="mini" data-act="hint" data-i="'+S.idx+'" style="margin-top:10px">💡 우리말 힌트</button>'+
+      '<div class="qhint'+(S.hint?' show':'')+'">'+esc(w.exKo)+'</div>'+
+      '</div>';
+  }
+  var opts='';
+  for(var i=0;i<q.options.length;i++){
+    var o=q.options[i], cls='';
+    if(answered){ cls=o.ok?'ok':(i===S.answered?'no':'dim'); }
+    opts+='<button class="opt '+cls+'" data-act="opt" data-i="'+i+'" '+(answered?'disabled':'')+'>'+
+      '<span class="num">'+(i+1)+'</span><span>'+esc(o.t)+'</span></button>';
+  }
+  var fb='';
+  if(answered) fb=feedbackHTML(q);
+  var sos=Speech.ok?'':'<div class="sos">이 화면은 소리를 지원하지 않아요. 크롬(Chrome)에서 열면 발음이 들려요.</div>';
+  return '<div class="wrap">'+
+    '<header class="bar">'+
+      '<button class="iconbtn" data-act="quit">✕</button>'+
+      '<div class="qprog"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="qcount">'+(S.idx+1)+'/'+S.queue.length+'</div>'+
+    '</header>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin:-4px 0 10px;font-size:13px;color:var(--ink-soft)">'+
+      '<span>⭐ 이번 라운드 <b style="color:var(--orange-deep);font-family:var(--font-head);font-size:16px">'+S.stars+'</b></span>'+
+      '<span>🔥 콤보 <b style="color:var(--orange-deep);font-family:var(--font-head);font-size:16px">'+S.combo+'</b></span>'+
+    '</div>'+
+    head+
+    '<div class="options'+(answered?' locked':'')+'">'+opts+'</div>'+
+    fb+
+    sos+
+    '<div class="qfoot">'+
+      '<div class="speed">'+
+        '<button class="'+(!prefs.slow?'on':'')+'" data-act="speed" data-rate="0.9">0.9× 보통</button>'+
+        '<button class="'+(prefs.slow?'on':'')+'" data-act="speed" data-rate="0.65">0.65× 천천히</button>'+
+      '</div>'+
+      '<div class="toggles">'+
+        '<button class="mini '+(prefs.hideWord?'on':'')+'" data-act="pref" data-key="hideWord">🙈 단어 숨기기</button>'+
+        '<button class="mini '+(prefs.auto?'on':'')+'" data-act="pref" data-key="auto">🔊 자동 읽기</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+
+function feedbackHTML(q){
+  var w=q.word, ok=q.options[S.answered]&&q.options[S.answered].ok;
+  var chips='';
+  if(w.syn&&w.syn.length) chips+='<span class="chip syn">비슷한 말: '+w.syn.map(esc).join(', ')+'</span>';
+  if(w.ant&&w.ant.length) chips+='<span class="chip ant">반대말: '+w.ant.map(esc).join(', ')+'</span>';
+  var last=S.idx>=S.queue.length-1;
+  return '<div class="fb'+(ok?'':' no')+'">'+
+    '<div class="fbhead">'+(ok?'⭐ 맞았어요!':'아쉬워요. 이렇게 기억해요')+'</div>'+
+    '<div class="fbword"><b>'+esc(w.w)+'</b><span class="ipa">/'+esc(w.ipa)+'/</span>'+
+      '<button class="mini" data-act="speak" data-word="'+esc(w.w)+'" data-say="w">🔊</button></div>'+
+    '<div class="fbko">'+esc(w.ko)+'</div>'+
+    '<div class="fbmean">'+esc(w.pos)+' · '+esc(w.mean)+'</div>'+
+    '<div class="fbex">'+esc(w.ex)+'</div>'+
+    '<div class="fbexko">'+esc(w.exKo)+' <button class="mini" data-act="speak" data-word="'+esc(w.w)+'" data-say="ex">🔊 예문</button></div>'+
+    '<div class="chips">'+chips+'</div>'+
+    '<button class="nextbtn" data-act="next">'+(last?'결과 보기 →':'다음 문제 →')+'</button>'+
+  '</div>';
+}
+
+function maybeSpeak(){
+  if(S.answered!==null||!prefs.auto||!Speech.ok) return;
+  var q=S.queue[S.idx]; if(!q) return;
+  if(q.type==='cloze') return; /* 빈칸 문제는 정답 단어를 읽어 주면 안 돼요 */
+  setTimeout(function(){
+    if(S.screen!=='quiz'||S.answered!==null) return;
+    var q2=S.queue[S.idx]; if(!q2||q2.type==='cloze') return;
+    var btn=document.getElementById('bigspk');
+    speakText(q2.word.w,prefs.slow?0.65:0.9,btn);
+  },420);
+}
+
+function answer(i){
+  if(S.answered!==null) return;
+  var q=S.queue[S.idx], o=q.options[i]; if(!o) return;
+  S.answered=i;
+  if(o.ok){
+    S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
+    S.correct++;
+    var gained=1+(S.combo>=3?1:0);
+    S.stars+=gained; stats.stars+=gained;
+    stats.answered++; stats.correct++;
+    if(stats.bestCombo<S.combo) stats.bestCombo=S.combo;
+    masterMap[q.word.w]=(masterMap[q.word.w]||0)+1;
+    if(wrongMap[q.word.w]){ wrongMap[q.word.w]--; if(wrongMap[q.word.w]<=0) delete wrongMap[q.word.w]; }
+    saveJSON(MASTER_KEY,masterMap); saveJSON(WRONG_KEY,wrongMap); saveJSON(STATS_KEY,stats);
+    sfx('ok');
+    if(S.combo>=3) combo('🔥 '+S.combo+'연속! 별 +2');
+  } else {
+    S.combo=0;
+    S.wrongThisRound.push(q.word);
+    wrongMap[q.word.w]=Math.min(5,(wrongMap[q.word.w]||0)+1);
+    stats.answered++;
+    saveJSON(WRONG_KEY,wrongMap); saveJSON(STATS_KEY,stats);
+    sfx('no');
+  }
+  render(false);
+  var fb=document.querySelector('.fb');
+  if(fb&&fb.scrollIntoView){ try{ fb.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){ fb.scrollIntoView(); } }
+}
+
+function nextQ(){
+  if(S.answered===null) return;
+  S.idx++; S.answered=null; S.hint=false;
+  if(S.idx>=S.queue.length){ finish(); return; }
+  render(true);
+  maybeSpeak();
+}
+
+function finish(){
+  var total=S.queue.length;
+  S.acc=total?Math.round(S.correct/total*100):0;
+  stats.plays++; saveJSON(STATS_KEY,stats);
+  if(S.scope==='unit'&&S.unitN){
+    var us=unitStats[S.unitN]||{best:0,plays:0,last:0};
+    us.best=Math.max(us.best||0,S.correct); us.last=S.correct; us.plays=(us.plays||0)+1;
+    unitStats[S.unitN]=us; saveJSON(UNITS_KEY,unitStats);
+  }
+  Speech.stop();
+  S.screen='result';
+  render(true);
+  sfx('pop');
+}
+
+function roundLabel(){
+  if(S.mode==='clinic') return '오답 클리닉';
+  if(S.mode==='random') return '오늘의 랜덤 15';
+  if(S.scope==='unit') return 'UNIT '+S.unitN+' 도전';
+  return '전체 도전';
+}
+
+function screenResult(){
+  var acc=S.acc, total=S.queue.length;
+  var medal=acc>=90?'🥇':acc>=70?'🥈':'🌱';
+  var title=acc>=90?'완벽해요!':acc>=70?'잘했어요!':'하나씩 다시!';
+  var msg=acc>=90?'발음도 뜻도 척척, 정말 멋져요.':acc>=70?'조금만 더 하면 만점이에요.':(S.wrongThisRound.length?'틀린 단어를 다시 들어 보면 금방 익혀요.':'천천히 다시 해 봐요.');
+  var seen={}, rows='';
+  for(var i=0;i<S.wrongThisRound.length;i++){
+    var w=S.wrongThisRound[i]; if(seen[w.w]) continue; seen[w.w]=1;
+    rows+='<div class="rrow"><b>'+esc(w.w)+'</b><span>'+esc(w.mean)+'</span>'+
+      '<button class="mini" data-act="speak" data-word="'+esc(w.w)+'" data-say="w">🔊</button></div>';
+  }
+  var list=rows?'<div class="rlist"><h3>다시 볼 단어 '+Object.keys(seen).length+'개</h3>'+rows+'</div>':'';
+  var again=S.lastStart;
+  return '<div class="wrap result">'+
+    '<div class="medal">'+medal+'</div>'+
+    '<h1>'+title+'</h1>'+
+    '<p class="rsum">'+esc(roundLabel())+' · '+total+'문제 · '+msg+'</p>'+
+    '<div class="rgrid">'+
+      '<div><b>'+acc+'%</b><small>정답률</small></div>'+
+      '<div><b>'+S.stars+'</b><small>얻은 별</small></div>'+
+      '<div><b>'+S.maxCombo+'</b><small>최고 콤보</small></div>'+
+    '</div>'+
+    list+
+    (rows?'<button class="bigbtn" data-act="review">🩺 오답 집중 복습</button>':'')+
+    '<button class="ghost" data-act="again">🔁 한 번 더</button>'+
+    '<button class="ghost" data-act="home">🏠 홈으로</button>'+
+    '<p class="note">총 별 '+stats.stars+'개 · 마스터한 단어 '+totalMastered()+'/216</p>'+
+  '</div>';
+}
+
+/* ---------- events ---------- */
+function afterPaint(){
+  if(S.screen==='cards'){
+    var c=document.querySelector('.card');
+    if(c){
+      var x0=null,y0=null;
+      c.addEventListener('touchstart',function(e){ var t=e.changedTouches[0]; x0=t.clientX; y0=t.clientY; },{passive:true});
+      c.addEventListener('touchend',function(e){
+        if(x0===null) return;
+        var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0;
+        if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3){ cardMove(dx<0?1:-1); }
+        x0=null;
+      },{passive:true});
+    }
+    var sp=document.getElementById('cardspk');
+    if(sp&&prefs.auto&&Speech.ok){
+      var u=unitMeta(S.unitN);
+      if(u) setTimeout(function(){ if(S.screen==='cards'){ speakText(u.words[S.cardIdx].w,prefs.slow?0.65:0.9,sp); } },350);
+    }
+  }
+}
+function cardMove(d){
+  var u=unitMeta(S.unitN); if(!u) return;
+  var n=S.cardIdx+d;
+  if(n<0||n>=u.words.length) return;
+  S.cardIdx=n; Speech.stop(); render(true);
+}
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('[data-act]'):null;
+  if(!t) return;
+  var act=t.getAttribute('data-act');
+  if(act==='pref'){
+    var key=t.getAttribute('data-key');
+    prefs[key]=!prefs[key]; saveJSON(PREFS_KEY,prefs);
+    if(key==='hideWord'&&S.screen==='quiz'&&S.answered===null){ render(false); maybeSpeak(); return; }
+    if(S.screen==='quiz') render(false); else render(false);
+    return;
+  }
+  if(act==='speed'){
+    prefs.slow=(parseFloat(t.getAttribute('data-rate'))<0.8);
+    saveJSON(PREFS_KEY,prefs);
+    render(false); return;
+  }
+  if(act==='home'){ go('home'); return; }
+  if(act==='unit'){ S.unitN=parseInt(t.getAttribute('data-n'),10); S.cardIdx=0; go('unit'); return; }
+  if(act==='allmodes'){ go('allmodes'); return; }
+  if(act==='cards'){ S.unitN=parseInt(t.getAttribute('data-n'),10); S.cardIdx=0; go('cards'); return; }
+  if(act==='card-at'){ S.cardIdx=parseInt(t.getAttribute('data-i'),10)||0; go('cards'); return; }
+  if(act==='card-prev'){ cardMove(-1); return; }
+  if(act==='card-next'){ cardMove(1); return; }
+  if(act==='start'){
+    var mode=t.getAttribute('data-mode'), scope=t.getAttribute('data-scope');
+    var n=parseInt(t.getAttribute('data-n'),10)||null;
+    startQuiz({mode:mode,scope:scope,unitN:n,count:scope==='all'?20:null});
+    return;
+  }
+  if(act==='speak'){
+    var w=byWord(t.getAttribute('data-word'));
+    var say=t.getAttribute('data-say')||'w';
+    if(say==='slow') speakWordObj(w,'slow',t);
+    else if(say==='ex') speakWordObj(w,'ex',t);
+    else speakWordObj(w,'w',t);
+    return;
+  }
+  if(act==='opt'){ answer(parseInt(t.getAttribute('data-i'),10)); return; }
+  if(act==='next'){ nextQ(); return; }
+  if(act==='hint'){ S.hint=!S.hint; render(false); return; }
+  if(act==='quit'){ go(S.scope==='unit'?'unit':'home'); return; }
+  if(act==='review'){ startQuiz({mode:'clinic',scope:'all',count:12}); return; }
+  if(act==='again'){
+    if(!S.lastStart){ go('home'); return; }
+    startQuiz({mode:S.lastStart.mode,scope:S.lastStart.scope,unitN:S.lastStart.unitN,count:S.lastStart.scope==='all'?20:null});
+    return;
+  }
+});
+
+document.addEventListener('keydown',function(e){
+  if(S.screen==='quiz'){
+    if(e.key>='1'&&e.key<='4'){ var i=parseInt(e.key,10)-1; if(S.answered===null&&S.queue[S.idx]&&S.queue[S.idx].options[i]) answer(i); }
+    else if(e.key==='Enter'&&S.answered!==null){ nextQ(); }
+  } else if(S.screen==='cards'){
+    if(e.key==='ArrowLeft') cardMove(-1);
+    if(e.key==='ArrowRight') cardMove(1);
+  }
+});
+
+/* first paint */
+render(true);
+
+</script>
+</body>
+</html>
